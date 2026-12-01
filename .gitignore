@@ -1,0 +1,14 @@
+# Variables locales (la plantilla es .env.example)
+.env
+# Python
+__pycache__/
+*.pyc
+.venv/
+# Node (Playwright se usa desde otra carpeta del computador)
+node_modules/
+# Archivos temporales de Office y del sistema
+~$*
+Thumbs.db
+.DS_Store
+# Temporales de pruebas
+tests/resultados/tmp/

@@ -1,0 +1,29 @@
+# Saltos de línea: todo lo que entra a un contenedor Linux va con LF.
+# (En este computador la copia de trabajo sale con CRLF y eso rompe los scripts dentro del contenedor.)
+* text=auto
+*.sql  text eol=lf
+*.sh   text eol=lf
+*.csv  text eol=lf
+*.py   text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+*.js   text eol=lf
+*.cjs  text eol=lf
+*.mjs  text eol=lf
+*.css  text eol=lf
+*.html text eol=lf
+*.svg  text eol=lf
+*.md   text eol=lf
+*.txt  text eol=lf
+Dockerfile text eol=lf
+.env.example text eol=lf
+# Los scripts de PowerShell se quedan con el salto de línea de Windows.
+*.ps1  text eol=crlf
+# Binarios: no se tocan.
+*.png   binary
+*.jpg   binary
+*.woff2 binary
+*.pdf   binary
+*.pptx  binary
+*.docx  binary
