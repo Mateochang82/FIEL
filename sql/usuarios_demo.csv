@@ -1,0 +1,4 @@
+nombre_usuario,nombre_completo,rol,clave
+admin,Administración del sistema (demo),ADMIN,Admin.2026
+analista,Analista de crédito (demo),ANALISTA,Analista.2026
+aprobador,Aprobador de crédito (demo),APROBADOR,Aprobador.2026

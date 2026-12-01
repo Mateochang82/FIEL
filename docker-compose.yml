@@ -1,0 +1,75 @@
+# =====================================================================================
+# Gestión de riesgo crediticio · Proyecto Final de Bases de Datos (curso 2424)
+#
+# DOS contenedores en una red interna de Docker:
+#   db   PostgreSQL 16: guarda los datos y TODA la lógica (funciones, procedimientos,
+#        vistas y triggers). Su puerto NO se publica: desde el computador no se puede
+#        llegar a la base; solo el contenedor app la alcanza, por la red interna.
+#   app  Python 3.12 + FastAPI: sirve la API REST y la página web en el puerto 8000.
+#        Es lo único que el navegador o cualquier cliente puede ver.
+#
+# Arranque:               docker compose up -d --build
+# Volver a los datos iniciales (BORRA todo lo guardado):
+#                         docker compose down -v   y luego   docker compose up -d --build
+#
+# Las credenciales de abajo son de DEMOSTRACIÓN. Se pueden cambiar con un archivo .env
+# (plantilla: .env.example), pero solo se aplican cuando se crea el volumen: en una base
+# que ya existe no cambian aunque se edite este archivo.
+# =====================================================================================
+name: creditos
+
+services:
+  db:
+    image: postgres:16.6-alpine          # imagen oficial, versión fijada
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-creditos}
+      POSTGRES_USER: ${POSTGRES_USER:-creditos_owner}            # dueño del esquema (la API no lo usa)
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-owner_demo_cambiar}
+      API_DB_USER: ${API_DB_USER:-creditos_api}                  # rol de la API (sql/07_roles.sql)
+      API_DB_PASSWORD: ${API_DB_PASSWORD:-api_demo_cambiar}
+      # Orden alfabético correcto en español (ñ, tildes) con ICU.
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale-provider=icu --icu-locale=es-CO"
+      TZ: America/Bogota
+      PGTZ: America/Bogota
+    volumes:
+      - pgdata:/var/lib/postgresql/data                # volumen persistente: aquí viven los datos
+      - ./sql:/docker-entrypoint-initdb.d:ro           # scripts de inicialización (solo en el primer arranque)
+    networks: [backend]
+    # Sin «ports»: la base no se publica hacia el computador.
+    healthcheck:
+      # Por TCP a propósito: durante la carga inicial el servidor temporal solo escucha por
+      # socket, así que db no se declara sana hasta que terminaron todos los scripts de sql/.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+    restart: unless-stopped
+
+  app:
+    build: ./app                         # app/Dockerfile, sobre python:3.12-slim
+    environment:
+      DB_HOST: db                        # nombre del servicio: lo resuelve la red interna de Docker
+      DB_PORT: 5432
+      DB_NAME: ${POSTGRES_DB:-creditos}
+      DB_USER: ${API_DB_USER:-creditos_api}
+      DB_PASSWORD: ${API_DB_PASSWORD:-api_demo_cambiar}
+      TZ: America/Bogota
+    ports:
+      # Único puerto publicado, y solo para este computador (127.0.0.1).
+      - "${APP_BIND:-127.0.0.1}:${APP_PORT:-8000}:8000"
+    depends_on:
+      db:
+        condition: service_healthy       # app espera a que la base esté lista
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).status == 200 else 1)"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    networks: [backend]
+    restart: unless-stopped
+
+networks:
+  backend:                               # red interna: app y db se ven por nombre
+
+volumes:
+  pgdata:                                # sobrevive a «docker compose down»; se borra con «down -v»
