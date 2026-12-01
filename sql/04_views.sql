@@ -1,5 +1,5 @@
 -- =====================================================================================
--- 04_views.sql · Vistas (11)
+-- 04_views.sql · Vistas (13)
 --
 --   vw_creditos                 todos los créditos con cliente, producto, saldo y mora   (multitabla)
 --   vw_cartera_vigente          solo los créditos VIGENTES                               (multitabla)
@@ -11,6 +11,8 @@
 --   vw_alertas                  alertas con el cliente y el crédito afectados             (multitabla)
 --   vw_indicadores              una fila con los indicadores del tablero
 --   vw_objetos_esquema          inventario en vivo de los objetos de la base
+--   vw_diccionario_datos        diccionario de datos en vivo: cada columna con tipo, claves y descripción
+--   vw_filas_por_tabla          cuántas filas tiene cada tabla
 --   seguridad.vw_auditoria      bitácora con el nombre del usuario
 --
 -- Una vista es una consulta guardada con nombre: no duplica datos. La API lee de aquí
@@ -313,6 +315,65 @@ SELECT 'ROL_BD', 15, '', r.rolname,
   FROM pg_roles r
  WHERE r.rolname !~ '^pg_';
 COMMENT ON VIEW vw_objetos_esquema IS 'Inventario en vivo de la base: esquemas, extensiones, tablas, vistas, funciones, procedimientos, triggers, índices, secuencias, restricciones y roles, leído del catálogo de PostgreSQL.';
+
+-- -------------------------------------------------------------------------------------
+-- Diccionario de datos en vivo: una fila por columna, leída del catálogo. Las descripciones
+-- son los COMMENT ON COLUMN de 01_schema.sql, así que el diccionario nunca se desactualiza.
+-- -------------------------------------------------------------------------------------
+CREATE VIEW vw_diccionario_datos AS
+SELECT n.nspname::TEXT                                                     AS esquema,
+       c.relname::TEXT                                                     AS tabla,
+       a.attnum::INTEGER                                                   AS posicion,
+       a.attname::TEXT                                                     AS columna,
+       replace(replace(replace(upper(format_type(a.atttypid, a.atttypmod)),
+               'CHARACTER VARYING', 'VARCHAR'), 'TIMESTAMP WITH TIME ZONE', 'TIMESTAMPTZ'), 'CHARACTER(', 'CHAR(') AS tipo,
+       a.attnotnull                                                        AS obligatorio,
+       concat_ws(', ',
+           CASE WHEN EXISTS (SELECT 1 FROM pg_constraint k
+                              WHERE k.conrelid = c.oid AND k.contype = 'p' AND a.attnum = ANY (k.conkey)) THEN 'PK' END,
+           (SELECT string_agg('FK → ' || rc.relname, ', ')
+              FROM pg_constraint k JOIN pg_class rc ON rc.oid = k.confrelid
+             WHERE k.conrelid = c.oid AND k.contype = 'f' AND a.attnum = ANY (k.conkey)),
+           CASE WHEN EXISTS (SELECT 1 FROM pg_constraint k
+                              WHERE k.conrelid = c.oid AND k.contype = 'u' AND a.attnum = ANY (k.conkey)) THEN 'UK' END
+       )                                                                   AS claves,
+       COALESCE(pg_get_expr(d.adbin, d.adrelid),
+                CASE WHEN a.attidentity <> '' THEN 'identidad autogenerada' END, '') AS valor_por_defecto,
+       COALESCE(col_description(c.oid, a.attnum), '')                      AS descripcion,
+       COALESCE(obj_description(c.oid, 'pg_class'), '')                    AS descripcion_tabla
+  FROM pg_attribute a
+  JOIN pg_class c      ON c.oid = a.attrelid
+  JOIN pg_namespace n  ON n.oid = c.relnamespace
+  LEFT JOIN pg_attrdef d ON d.adrelid = a.attrelid AND d.adnum = a.attnum
+ WHERE c.relkind = 'r'
+   AND n.nspname IN ('public', 'seguridad')
+   AND a.attnum > 0
+   AND NOT a.attisdropped;
+COMMENT ON VIEW vw_diccionario_datos IS 'Diccionario de datos en vivo: cada columna de cada tabla con su tipo, si es obligatoria, sus claves (PK, FK, UK), su valor por defecto y su descripción.';
+
+-- -------------------------------------------------------------------------------------
+-- Cuántas filas tiene cada tabla. Sirve para ver en vivo que un INSERT o un DELETE
+-- cambió la base (vista «Sistema» de la web y scripts/objetos.sql).
+-- -------------------------------------------------------------------------------------
+CREATE VIEW vw_filas_por_tabla AS
+          SELECT 'public'::TEXT AS esquema, 'sector_economico'::TEXT AS tabla, count(*) AS filas FROM sector_economico
+UNION ALL SELECT 'public',    'cliente',            count(*) FROM cliente
+UNION ALL SELECT 'public',    'producto_credito',   count(*) FROM producto_credito
+UNION ALL SELECT 'public',    'solicitud_credito',  count(*) FROM solicitud_credito
+UNION ALL SELECT 'public',    'regla_riesgo',       count(*) FROM regla_riesgo
+UNION ALL SELECT 'public',    'parametro',          count(*) FROM parametro
+UNION ALL SELECT 'public',    'evaluacion_riesgo',  count(*) FROM evaluacion_riesgo
+UNION ALL SELECT 'public',    'evaluacion_detalle', count(*) FROM evaluacion_detalle
+UNION ALL SELECT 'public',    'credito',            count(*) FROM credito
+UNION ALL SELECT 'public',    'cuota',              count(*) FROM cuota
+UNION ALL SELECT 'public',    'pago',               count(*) FROM pago
+UNION ALL SELECT 'public',    'pago_cuota',         count(*) FROM pago_cuota
+UNION ALL SELECT 'public',    'alerta',             count(*) FROM alerta
+UNION ALL SELECT 'seguridad', 'rol',                count(*) FROM seguridad.rol
+UNION ALL SELECT 'seguridad', 'usuario',            count(*) FROM seguridad.usuario
+UNION ALL SELECT 'seguridad', 'sesion',             count(*) FROM seguridad.sesion
+UNION ALL SELECT 'seguridad', 'auditoria',          count(*) FROM seguridad.auditoria;
+COMMENT ON VIEW vw_filas_por_tabla IS 'Número de filas de cada una de las 17 tablas.';
 
 -- -------------------------------------------------------------------------------------
 -- Bitácora de auditoría con el nombre del usuario de la aplicación.

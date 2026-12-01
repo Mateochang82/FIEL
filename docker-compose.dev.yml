@@ -1,0 +1,10 @@
+# Solo para DESARROLLO: monta el código y la web desde el disco y recarga la API al guardar.
+# Uso:  docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build
+# Para la demo y la entrega se usa solo docker-compose.yml.
+services:
+  app:
+    command: ["uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload", "--reload-dir", "/app/src"]
+    volumes:
+      - ./app/src:/app/src:ro
+      - ./app/web:/app/web:ro
+      - ./app/marca.json:/app/marca.json:ro
