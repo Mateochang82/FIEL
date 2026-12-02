@@ -8,6 +8,17 @@ Bitácora de trabajo por hitos. Cada hito anota **qué se ejecutó, qué resulta
 - **Nombre del producto:** pendiente de respuesta del equipo. Nombre de trabajo: «Umbral» (se cambia en un solo lugar: `app/marca.json`).
 - **Repositorio remoto:** pendiente (lo crea el equipo en GitHub y entrega la URL).
 
+## Resumen al 2026-12-01, 20:02
+
+| Qué | Estado |
+|-----|--------|
+| Hitos 0 a 8 | Terminados y registrados abajo, cada uno con su commit en la rama `main` (repositorio local) |
+| Prueba de aceptación | 163 de 163 (`tests/resultados/aceptacion_20261201195431.md`); también 163 de 163 desde un clon limpio |
+| Recorrido web | 57 de 57, sin errores de consola ni recursos externos (`tests/resultados/web_20261201195551.md`) |
+| Coherencia SQL, API, web y documentos | 20 de 20 (`tests/resultados/coherencia_20261201195948.md`) |
+| Subido a GitHub | **No**: falta la URL del repositorio |
+| Arranque | `docker compose up -d --build` y abrir `http://127.0.0.1:8000/`. En este computador el puerto 8000 está ocupado por el proyecto anterior: mientras tanto, `$env:APP_PORT = "8010"` |
+
 ## Pendientes del equipo (preguntas de la sección 0, enviadas el 2026-12-01)
 
 | # | Pregunta | Estado |
@@ -28,6 +39,70 @@ Bitácora de trabajo por hitos. Cada hito anota **qué se ejecutó, qué resulta
 | Integrantes | Equipos de 6 | 5 ponentes | Indicación del equipo en el encargo |
 | Duración | 15–20 min + 5 min de preguntas | Unos 10 minutos | Indicación del equipo en el encargo |
 | Fechas | Entrega y sustentación: 01/12/2026 | Pendiente de confirmar | El encargo pide preguntar la fecha y no suponerla |
+
+---
+
+## Hito 8 · Cierre: matriz, coherencia y clon limpio (2026-12-01, 20:02)
+
+**Qué se hizo.** Verificación final con todo el código terminado, matriz de requisitos, comprobación de coherencia y repetición desde un clon limpio.
+
+| Comando | Resultado visto | Informe |
+|---------|-----------------|---------|
+| `python tests/acceptance.py` | `Resumen: 163/163 comprobaciones correctas · 78 s` | `tests/resultados/aceptacion_20261201195431.md` |
+| `node tests/web/recorrido.cjs` | `Resumen: 57/57 comprobaciones correctas · 200 s`; 77 capturas | `tests/resultados/web_20261201195551.md` |
+| `docs/.venv/Scripts/python docs/generar.py` (con la base recién creada) | 11 archivos generados; `informe.pdf: 5 páginas`; `presentacion.pptx: 13 diapositivas` | – |
+| `docs/.venv/Scripts/python tests/coherencia.py` | `Resumen: 20/20 comprobaciones correctas` | `tests/resultados/coherencia_20261201195948.md` |
+| `git clone` a una carpeta vacía y `python tests/acceptance.py` desde el clon | Commit probado `30fd143`; `Resumen: 163/163 comprobaciones correctas · 78 s`; 0 bytes CR en `sql/`, `scripts/*.sh`, `scripts/objetos.sql`, `app/Dockerfile` y `docker-compose.yml` | `tests/resultados/aceptacion_clon_20261201200013.md` |
+
+**Coherencia.** `tests/coherencia.py` lee la base y la API en ejecución y los compara con el código y con 12 documentos (Markdown, PDF, PowerPoint y Word): 73 objetos nombrados en los documentos y 40 en el código existen en la base; las 46 llamadas de la web y las 22 rutas citadas existen en la API; las 58 cifras coinciden; las 17 tablas están en la guía, el diccionario, el informe y el diagrama; las pantallas nombradas existen; los 52 archivos citados existen. En la primera pasada encontró dos errores reales, ya corregidos: las vistas `vw_creditos` y `vw_solicitudes` unen **6** tablas (los textos decían 5) y el README abreviaba mal la ruta de eliminar una regla.
+
+**Matriz.** `docs/MATRIZ_REQUISITOS.md`: cada requisito de la guía y cada punto del encargo con su archivo, su prueba y su estado.
+
+**Remoto.** No se pudo verificar ni subir: el repositorio no tiene remoto porque el equipo todavía no ha entregado la URL. Todos los commits están en el repositorio local, rama `main`.
+
+**Lo que NO se comprobó (para no dar por hecho lo que no se vio).**
+
+- `scripts/abrir_todo.ps1` solo se ejecutó con `-Simular`: no se abrieron ventanas.
+- No se hizo ensayo cronometrado: los tiempos del guion son una propuesta.
+- Accesibilidad: se comprobó foco visible, teclado y movimiento reducido; no se pasó una herramienta de auditoría.
+- El proyecto corre en el puerto 8010 en este computador porque el 8000 lo ocupa el proyecto anterior, que no se tocó.
+
+**Siguiente paso (del equipo).** Los siete pendientes de `docs/MATRIZ_REQUISITOS.md`, sección C. El primero: crear el repositorio en GitHub y entregar la URL.
+
+---
+
+## Hito 7 · Documentación y generadores (2026-12-01, 19:58)
+
+**Qué se hizo.** Se escribió la documentación y los generadores que la producen a partir de la base en vivo.
+
+| Documento | Cómo se produce |
+|-----------|-----------------|
+| `README.md`, `docs/GUIA_DE_ESTUDIO.md`, `docs/CHULETA_TERMINAL.md`, `docs/PREGUNTAS.md`, `docs/MATRIZ_REQUISITOS.md` | Escritos a mano |
+| `docs/diagrama_er.png` y `docs/diagrama_er_resumen.png` | `docs/generadores/diagrama_er.py`: lee tablas, columnas, claves y cardinalidades del catálogo; falla si la base tiene una tabla sin posición |
+| `docs/arquitectura.png` | `docs/generadores/arquitectura.py` |
+| `docs/DICCIONARIO_DE_DATOS.md`, `docs/OBJETOS_DE_LA_BASE.md` | `docs/generadores/markdown_generado.py`: de los `COMMENT ON` de la base; falla si un objeto no tiene justificación |
+| `docs/informe.pdf` | `docs/generadores/informe.py` (ReportLab); falla si pasa de 5 páginas |
+| `docs/presentacion.pptx` | `docs/generadores/presentacion.py` (python-pptx); las cifras de pruebas se leen de `tests/resultados/` |
+| `docs/Guia_de_estudio.docx`, `docs/Manual_de_uso.docx`, `docs/Guion_5_ponentes_10_minutos.docx` | `docs/generadores/word.py` (python-docx); el manual usa las capturas del recorrido web |
+
+**Comandos ejecutados y resultado visto.**
+
+| Comando | Resultado |
+|---------|-----------|
+| `python -m venv docs/.venv` y `pip install -r docs/requirements.txt` | reportlab 4.2.5, python-pptx 1.0.2, python-docx 1.1.2, matplotlib 3.9.3, pillow 13.0.0 |
+| `docs/.venv/Scripts/python docs/generar.py` | Los 11 archivos se escriben; `informe.pdf: 5 páginas`; `presentacion.pptx: 13 diapositivas` |
+| Comandos de `docs/CHULETA_TERMINAL.md` §2 y §7 en PowerShell | `docker inspect` muestra `PG_VERSION=16.6`, `POSTGRES_DB=creditos`; puertos `{"5432/tcp":null}`; inicio de sesión, crear, consultar, eliminar, borrado impedido (409 con `sqlstate 23503`) y cierre de sesión responden lo esperado, con las tildes correctas |
+| Revisión visual | El informe se convirtió a imágenes con PyMuPDF; las diapositivas se exportaron con PowerPoint y los Word con Word (guía 38 páginas, manual 16, guion 5) |
+
+**Decisiones.**
+
+- La fuente de los diagramas y del PDF es la misma de la web (Archivo), convertida a TTF en `docs/.cache/`. PowerPoint y Word usan Segoe UI porque no incrustan fuentes.
+- Los nombres de los ponentes están como «Ponente N (nombre pendiente)» en un solo lugar: `docs/generadores/base.py`.
+- Las lecciones aprendidas de la última diapositiva quedaron como pendiente del equipo: no se inventó ninguna.
+
+**Correcciones durante el hito.** La fuente no tiene el carácter «→»: se quitó de los textos que van al PDF y a los diagramas. Una captura quedaba deformada en la diapositiva de la demo. El informe de recorrido web con nombre en hora UTC se renombró a hora local.
+
+**Bloqueos.** Ninguno.
 
 ---
 
