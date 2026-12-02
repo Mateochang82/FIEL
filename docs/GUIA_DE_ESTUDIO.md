@@ -50,7 +50,7 @@ El diagrama está en `docs/arquitectura.png`.
 - Zona horaria `America/Bogota` en los dos contenedores.
 - Las credenciales de `docker-compose.yml` son de demostración y **solo se aplican al crear el volumen**. Cambiarlas después no cambia las claves de una base que ya existe.
 
-**Local, GitHub y nube.** Local es este computador: aquí están los contenedores y los datos. GitHub guarda solo el código. Cada integrante que clone el repositorio y lo levante tiene su propia base, con los datos iniciales. El proyecto no está en ninguna nube y funciona sin internet.
+**Local, GitHub y nube.** Local es este computador: aquí están los contenedores y los datos. GitHub guarda solo el código. Cada integrante que clone el repositorio y lo levante tiene su propia base, con los datos iniciales. Además hay una copia publicada en Railway para practicar (el enlace está en el `README.md`): tiene su propia base, separada de la de cada computador. El proyecto funciona igual en local y sin internet.
 
 ## 3. Tecnología y por qué
 

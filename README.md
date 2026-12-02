@@ -10,6 +10,11 @@ Fiel es un sistema para una empresa que otorga créditos: **recibe solicitudes, 
 
 **Cómo se ve.** Toda la interfaz es un formulario preimpreso guardado en una carpeta de manila, con pestañas de archivador. Lo impreso en azul (líneas, casillas, rótulos y bandas) es la estructura, es decir, el esquema; lo escrito en negro son los datos. Una casilla con X significa «sí», los estados son sellos, y el verde, el ámbar y el rojo solo significan riesgo.
 
+| Dónde | Enlace |
+|-------|--------|
+| Repositorio | https://github.com/Mateochang82/FIEL |
+| Copia en la nube, para practicar | https://app-production-2c8dc5fc.up.railway.app |
+
 ## Qué hay aquí
 
 | Parte | Tecnología | Dónde está |
@@ -118,6 +123,8 @@ app/
     js/nucleo/              util.js (formatos y DOM) y guilloche.js (rosetón de seguridad animado)
     js/plataforma/          principal.js (pestañas y rutas), api.js, ui.js y una pantalla por archivo en vistas/
     fonts/, img/, vendor/   fuente Archivo, íconos y Swagger UI: todo dentro del proyecto
+despliegue/
+  railway/                  cómo se publicó en Railway y el Dockerfile de la base para la nube
 scripts/
   abrir_todo.ps1            deja todo abierto antes de exponer
   demo_crud.ps1 y .sh       recorrido agregar → ver en la base → eliminar → ver en la base
@@ -213,11 +220,11 @@ docs\.venv\Scripts\python docs\generar.py
 - **Local** es el computador donde se ejecuta `docker compose up`. Ahí viven los contenedores y los datos (en el volumen `creditos_pgdata`).
 - **GitHub** guarda solo el código. No guarda los datos ni las imágenes.
 - **Cada integrante** que clone el repositorio y lo levante tiene su propia base de datos, con los datos iniciales.
-- **Nube:** este proyecto no está publicado en ninguna nube. Funciona completo sin internet.
+- **Nube:** hay una copia publicada en Railway para practicar: https://app-production-2c8dc5fc.up.railway.app. Tiene su propia base de datos, con los datos iniciales: lo que se haga ahí no cambia la base de ningún computador, ni al revés. Cómo se publicó, cómo reiniciarla y qué cuidados tiene: [`despliegue/railway/README.md`](despliegue/railway/README.md). El proyecto sigue funcionando completo en local y sin internet.
 
-## Dar acceso al repositorio privado
+## Acceso al repositorio
 
-En GitHub: abrir el repositorio, ir a **Settings → Collaborators → Add people**, escribir el usuario o correo de GitHub del docente y de cada integrante, y enviar la invitación. La persona debe aceptarla desde su correo o desde https://github.com/notifications.
+El repositorio es público: https://github.com/Mateochang82/FIEL. El docente y los integrantes lo abren con el enlace. Para que otra persona pueda subir cambios, o si el repositorio se vuelve privado, en GitHub: abrir el repositorio, ir a **Settings → Collaborators → Add people**, escribir el usuario o correo de GitHub del docente y de cada integrante, y enviar la invitación. La persona debe aceptarla desde su correo o desde https://github.com/notifications.
 
 ## Problemas conocidos de este computador
 

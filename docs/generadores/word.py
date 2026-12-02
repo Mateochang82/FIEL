@@ -30,6 +30,8 @@ FUENTE = "Segoe UI"
 # ---------------------------------------------------------------------------------------
 def _documento(titulo, subtitulo):
     doc = Document()
+    doc.core_properties.author = doc.core_properties.last_modified_by = base.AUTOR
+    doc.core_properties.title = titulo
     for seccion in doc.sections:
         seccion.left_margin = seccion.right_margin = Cm(2.2)
         seccion.top_margin = seccion.bottom_margin = Cm(2.0)

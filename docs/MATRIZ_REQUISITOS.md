@@ -26,7 +26,7 @@ Cada requisito de la guía del curso y cada punto del encargo, con el archivo do
 | Mínimo 2 vistas, al menos una que combine varias tablas | `sql/04_views.sql`: 13; la multitabla es `vw_cartera_vigente` | Aceptación §2 y §7 | Cumplido |
 | Mínimo 2 triggers con propósito justificado | `sql/05_triggers.sql`: 22 triggers y 8 funciones de trigger | Aceptación §5, §8 y §9 | Cumplido |
 | Scripts de carga inicial con datos representativos | `sql/06_seed.sql`, `sql/usuarios_demo.csv` | Aceptación §3 | Cumplido |
-| Repositorio en GitHub o GitLab | Repositorio local con commits por hito | Pendiente: el equipo debe crear el repositorio y entregar la URL | Pendiente del equipo |
+| Repositorio en GitHub o GitLab | https://github.com/Mateochang82/FIEL (público), rama `main`, un commit por hito | `git ls-remote origin main` coincide con el commit local | Cumplido |
 | README que explique cómo levantar el proyecto | `README.md` | Repetición desde un clon limpio (ver `ESTADO.md`) | Cumplido |
 | Estructura sugerida del repositorio | `docker-compose.yml`, `README.md`, `app/Dockerfile`, `app/src/`, `sql/01…06`, `docs/diagrama_er.png` | Listado de archivos | Cumplido |
 | Documento breve, máximo 5 páginas, con problema, modelo ER, diccionario de datos, arquitectura y justificación de cada objeto | `docs/informe.pdf` (generado por `docs/generadores/informe.py`) | El generador falla si pasa de 5 páginas; Coherencia | Cumplido, falta un dato del equipo (nombres) |
@@ -46,14 +46,14 @@ Cada requisito de la guía del curso y cada punto del encargo, con el archivo do
 | Qué es «ACM system» | No se usó: sin respuesta se diseñó un sistema propio | – | Pendiente del equipo |
 | Enlace de la referencia de animación | No se usó: el movimiento se diseñó sin ella | – | Pendiente del equipo |
 | 5 ponentes y unos 10 minutos, con constancia de la diferencia | `README.md`; guion; `ESTADO.md` | Lectura | Cumplido |
-| Repositorio nuevo o rama del anterior | Repositorio local nuevo, independiente del anterior | – | Pendiente del equipo |
+| Repositorio nuevo o rama del anterior | Repositorio nuevo: https://github.com/Mateochang82/FIEL | – | Cumplido |
 | Fecha de entrega y sustentación | No se supuso | – | Pendiente del equipo |
 
 ### 1. Reglas de trabajo
 
 | Punto | Dónde está | Prueba | Estado |
 |-------|------------|--------|--------|
-| Trabajo por hitos, con commit y registro en ESTADO.md | `ESTADO.md`; `git log` | Lectura | Cumplido (sin subir: no hay remoto) |
+| Trabajo por hitos, con commit y registro en ESTADO.md | `ESTADO.md`; `git log` | Lectura | Cumplido |
 | Un solo lugar para cada cosa | `sql/`, `app/src/`, `app/web/`, `docs/`, `tests/` | Coherencia | Cumplido |
 | Un solo diagrama ER, sin versiones distintas | `docs/diagrama_er.png` y su vista resumida salen del mismo código y la misma lectura | El generador falla si no coincide con la base | Cumplido |
 | Automatización con reglas deterministas en PostgreSQL, sin IA ni agentes | `sql/02_functions.sql` a `sql/05_triggers.sql`; tabla `regla_riesgo` | Aceptación §7 | Cumplido |
@@ -135,7 +135,7 @@ Cada requisito de la guía del curso y cada punto del encargo, con el archivo do
 | `docker inspect` y la versión que muestra solo las variables | `docs/CHULETA_TERMINAL.md` §2 | Ejecutado | Cumplido |
 | `ps`, `logs`, `stop`, `start`, `exec`; Docker Desktop; qué pasa con los datos | `docs/CHULETA_TERMINAL.md` §1 | Aceptación §11 | Cumplido |
 | Local, GitHub y nube | `README.md`; `docs/GUIA_DE_ESTUDIO.md` §2 | Lectura | Cumplido |
-| No publicar en la nube ni tocar otros proyectos | No se publicó nada ni se abrió la cuenta de Railway | – | Cumplido |
+| Publicar en la nube solo si el equipo lo pide; no tocar otros proyectos | El equipo lo pidió el 2026-12-01: proyecto nuevo `fiel` en Railway (`despliegue/railway/README.md`). Los otros proyectos de la cuenta no se tocaron | Prueba del sitio publicado: 15 de 15 (`ESTADO.md`, hito 10) | Cumplido |
 | Comando para volver a los datos iniciales, con advertencia | `README.md`; `docs/CHULETA_TERMINAL.md` §1 | Aceptación §0 | Cumplido |
 | `scripts/abrir_todo.ps1` | `scripts/abrir_todo.ps1` | Solo con `-Simular` | Probado solo en modo simulado |
 
@@ -210,12 +210,12 @@ Cada requisito de la guía del curso y cada punto del encargo, con el archivo do
 | Del proyecto anterior solo se tomaron patrones; no su nombre, diseño ni contenido | Código nuevo | Lectura | Cumplido |
 | Matriz requisito, archivo, prueba, estado | Este archivo | – | Cumplido |
 | Coherencia de nombres entre SQL, API, web, diagrama, informe, presentación y Word | `tests/coherencia.py` | Ver `ESTADO.md`, hito 8 | Cumplido |
-| GitHub tiene el último commit | – | No hay remoto todavía | Pendiente del equipo |
+| GitHub tiene el último commit | `origin/main` | `git ls-remote origin main` coincide con `git rev-parse HEAD` | Cumplido |
 
 ## C. Pendientes concretos del equipo
 
-1. Responder las ocho preguntas del comienzo de `ESTADO.md`.
-2. Crear el repositorio en GitHub y entregar la URL para subir los commits. Después, dar acceso al docente (Settings, Collaborators).
+1. Responder las preguntas que siguen abiertas al comienzo de `ESTADO.md`.
+2. Decidir si se cambian las claves de demostración en la copia de la nube: el repositorio es público y las trae en `sql/usuarios_demo.csv` (ver `despliegue/railway/README.md`).
 3. Escribir los nombres de los integrantes en `docs/generadores/base.py` (lista `PONENTES`) y regenerar con `docs/generar.py`.
 4. Escribir las lecciones aprendidas en la última diapositiva.
 5. Ejecutar una vez `.\scripts\abrir_todo.ps1` sin `-Simular`.

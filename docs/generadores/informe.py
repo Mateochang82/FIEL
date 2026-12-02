@@ -89,7 +89,7 @@ def generar():
     h += [P(f"{base.NOMBRE}: gestión de riesgo crediticio", "titulo"),
           P(f"{base.CURSO}. {base.UNIVERSIDAD}.", "sub"),
           P("Integrantes: " + "; ".join(base.PONENTES) + ".", "sub"),
-          P(f"Repositorio: {base.REPOSITORIO}. Documento generado el {dt.date.today():%d/%m/%Y} a partir de la base de datos en ejecución.", "sub"),
+          P(f"Repositorio: {base.REPOSITORIO}. En la nube: {base.EN_LA_NUBE}. Documento generado el {dt.date.today():%d/%m/%Y} a partir de la base de datos en ejecución.", "sub"),
           Spacer(1, 5)]
     h += [P("1. Descripción del problema", "h"),
           P("Una empresa que otorga créditos necesita decidir cada solicitud rápido y siempre con el mismo criterio. Cuando la decisión "

@@ -39,7 +39,9 @@ CURSO = "Bases de Datos, curso 2424"
 UNIVERSIDAD = "Universidad del Norte, Departamento de Ingeniería de Sistemas"
 PONENTES = ["Ponente 1 (nombre pendiente)", "Ponente 2 (nombre pendiente)", "Ponente 3 (nombre pendiente)",
             "Ponente 4 (nombre pendiente)", "Ponente 5 (nombre pendiente)"]
-REPOSITORIO = "pendiente: el equipo debe crear el repositorio en GitHub y entregar la URL"
+REPOSITORIO = "https://github.com/Mateochang82/FIEL"
+EN_LA_NUBE = "https://app-production-2c8dc5fc.up.railway.app"            # copia publicada para practicar (despliegue/railway/README.md)
+AUTOR = f"Equipo {NOMBRE}"                 # autor que figura en las propiedades de los documentos
 
 BD = os.getenv("POSTGRES_DB", "creditos")
 DUENO = os.getenv("POSTGRES_USER", "creditos_owner")

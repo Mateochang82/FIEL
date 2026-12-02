@@ -115,6 +115,8 @@ def generar():
     funciones = base.objetos("FUNCION")
     de_negocio = sum(1 for o in funciones if o["esquema"] == "public")
     prs = Presentation()
+    prs.core_properties.author = prs.core_properties.last_modified_by = base.AUTOR
+    prs.core_properties.title = base.NOMBRE
     prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)
 
     # 1 ---------------------------------------------------------------- Portada

@@ -6,18 +6,20 @@ Bitácora de trabajo por hitos. Cada hito anota **qué se ejecutó, qué resulta
 - **Tema:** automatización de la gestión de riesgo crediticio para empresas.
 - **Carpeta local:** `D:\Mateo\UNINORTE2026-2\BASE_DE_DATOS\proyecto-final-riesgo-crediticio`
 - **Nombre del producto:** «Fiel», elegido por el equipo el 2026-12-01 (hito 9). Está en un solo lugar: `app/marca.json`. Hasta el hito 8 el nombre de trabajo fue «Umbral».
-- **Repositorio remoto:** pendiente (lo crea el equipo en GitHub y entrega la URL).
+- **Repositorio remoto:** https://github.com/Mateochang82/FIEL (público), rama `main`.
+- **Copia en la nube, para practicar:** https://app-production-2c8dc5fc.up.railway.app (Railway, proyecto `fiel`; ver `despliegue/railway/README.md`).
 
-## Resumen al 2026-12-01, 23:30
+## Resumen al 2026-12-01, 23:45
 
 | Qué | Estado |
 |-----|--------|
-| Hitos 0 a 9 | Terminados y registrados abajo, cada uno con su commit en la rama `main` (repositorio local) |
+| Hitos 0 a 10 | Terminados y registrados abajo, cada uno con su commit en la rama `main` |
 | Nombre e interfaz | «Fiel» y la interfaz de formulario preimpreso, elegidos por el equipo (hito 9) |
 | Prueba de aceptación | 163 de 163 (`tests/resultados/aceptacion_20261201232150.md`). La repetición desde un clon limpio es del hito 8 (commit `30fd143`) y no se repitió después del rediseño |
 | Recorrido web | 57 de 57, sin errores de consola ni recursos externos (`tests/resultados/web_20261201231747.md`) |
 | Coherencia SQL, API, web y documentos | 20 de 20 (`tests/resultados/coherencia_20261201232617.md`) |
-| Subido a GitHub | **No**: falta la URL del repositorio |
+| Subido a GitHub | Sí: https://github.com/Mateochang82/FIEL, rama `main` (hito 10) |
+| Publicado en la nube | Sí, por pedido del equipo: https://app-production-2c8dc5fc.up.railway.app. Prueba del sitio publicado: 15 de 15 (hito 10) |
 | Arranque | `docker compose up -d --build` y abrir `http://127.0.0.1:8000/`. En este computador el puerto 8000 está ocupado por el proyecto anterior: mientras tanto, `$env:APP_PORT = "8010"` |
 
 ## Pendientes del equipo (preguntas de la sección 0, enviadas el 2026-12-01)
@@ -28,7 +30,7 @@ Bitácora de trabajo por hitos. Cada hito anota **qué se ejecutó, qué resulta
 | 2 | Qué es «ACM system» (enlace o descripción) | Sin respuesta |
 | 3 | Enlace de la referencia de animación «MC Trading Edge» | Sin respuesta |
 | 4 | Nombres de los 5 integrantes y orden de exposición | Sin respuesta |
-| 5 | Repositorio nuevo o rama del anterior; URL; privado o público | Sin respuesta |
+| 5 | Repositorio nuevo o rama del anterior; URL; privado o público | **Respondida el 2026-12-01:** repositorio nuevo, https://github.com/Mateochang82/FIEL. Es público |
 | 6 | Fecha y hora reales de entrega y sustentación | Sin respuesta |
 | 7 | ¿Habrá video de bienvenida nuevo? | Sin respuesta |
 | 8 | ¿Se puede detener el proyecto anterior para liberar el puerto 8000? | Sin respuesta |
@@ -40,6 +42,72 @@ Bitácora de trabajo por hitos. Cada hito anota **qué se ejecutó, qué resulta
 | Integrantes | Equipos de 6 | 5 ponentes | Indicación del equipo en el encargo |
 | Duración | 15–20 min + 5 min de preguntas | Unos 10 minutos | Indicación del equipo en el encargo |
 | Fechas | Entrega y sustentación: 01/12/2026 | Pendiente de confirmar | El encargo pide preguntar la fecha y no suponerla |
+
+---
+
+## Hito 10 · Publicación: GitHub y Railway (2026-12-01, 23:45)
+
+**Qué pidió el equipo.** Subir el proyecto a https://github.com/Mateochang82/FIEL y montarlo en Railway para que los compañeros puedan usarlo y practicar.
+
+### GitHub
+
+| Comando | Resultado visto |
+|---------|-----------------|
+| `git ls-remote https://github.com/Mateochang82/FIEL` | Sin referencias: el repositorio estaba vacío. La página responde 200 sin sesión: es público |
+| `git remote add origin https://github.com/Mateochang82/FIEL.git` y `git push -u origin main` | `* [new branch] main -> main` |
+| `git ls-remote origin main` contra `git rev-parse HEAD` | El mismo commit en los dos lados |
+
+Los informes de `tests/resultados/` anteriores a la publicación citan identificadores de commit del repositorio local de ese momento. En GitHub esos commits equivalen a estos:
+
+| Hito | Identificador en los informes anteriores | Identificador en GitHub |
+|------|------------------------------------------|-------------------------|
+| 0 | `3bb32ef` | `3985094` |
+| 1 | `9a1683e` | `1ec7fd9` |
+| 2 y 3 | `5fc6a1c` | `60c8deb` |
+| Reparación de `ESTADO.md` | `54aa7b3` | `98673f4` |
+| 4 y 5 | `18b5eda` | `52c1095` |
+| 6 | `975f762` | `d0a89d5` |
+| 7 | `30fd143` | `1a65827` |
+| 8 | `0377dc8` | `0ae8266` |
+| 9 | `0eb20c0` | `15c3830` |
+
+### Railway
+
+Proyecto nuevo `fiel`. Los otros dos proyectos de la cuenta (`equipa-prestamos` y `canchas-mallorquin-demo`) no se abrieron ni se modificaron. El procedimiento completo, con los comandos, está en `despliegue/railway/README.md`.
+
+| Paso | Resultado visto |
+|------|-----------------|
+| `railway init --name fiel` | Proyecto creado y enlazado a la carpeta |
+| Servicio `db` desde `despliegue/railway/db.Dockerfile`, con volumen en `/var/lib/postgresql/data` | Construcción correcta. En el registro: los `GRANT` de `07_roles.sql`, `PostgreSQL init process complete` y `database system is ready to accept connections`. Estado `SUCCESS` |
+| Servicio `app` desde `app/Dockerfile`, conectado a `db` por la red privada | `Application startup complete`. Estado `SUCCESS` |
+| `railway domain --service app --port 8000` | https://app-production-2c8dc5fc.up.railway.app |
+| `railway domain list --service db` y `railway tcp-proxy list --service db` | Ninguna dirección pública ni proxy: la base no es alcanzable desde internet |
+
+**Tropiezos.** Git Bash convirtió la ruta de `PGDATA` en una ruta de Windows al crear el servicio; se corrigió con `MSYS_NO_PATHCONV=1` antes del primer despliegue. `railway volume add` falló con el servicio sin enlazar; funcionó después de `railway service link db`.
+
+**Prueba del sitio publicado** (peticiones HTTPS desde este computador, 15 de 15):
+
+| Comprobación | Resultado |
+|--------------|-----------|
+| `/health` | 200, base conectada |
+| Portada | 200 por HTTPS, con el titular y la cabecera CSP |
+| `/api/publico` | nombre «Fiel»; 17 tablas, 13 vistas, 21 funciones, 5 procedimientos, 22 triggers |
+| `/plataforma` sin sesión | 303 hacia `/ingresar` |
+| API sin sesión, y con clave equivocada | 401 y 401 |
+| Ingreso con el usuario de demostración `analista` | 200; cookie `HttpOnly; Secure; SameSite=strict` |
+| Tablero y clientes con sesión | 3 créditos vigentes, 5 solicitudes por atender, 3 alertas; 10 clientes |
+| `/api/usuarios` como analista | 403 |
+| `/api/sistema/resumen` | la API se conecta como `creditos_api`, no superusuario |
+| Cerrar sesión | la misma cookie responde 401 |
+| `/docs` | 200 |
+
+Además se abrió la portada y el tablero con un navegador (Chromium, 1440 px) contra la dirección pública: se ven igual que en local.
+
+**Seguridad de la copia publicada.** Las claves de PostgreSQL se generaron al azar y están solo en las variables de Railway. Los usuarios de la plataforma son los de demostración de `sql/usuarios_demo.csv`, que está en el repositorio público: cualquiera con la dirección puede entrar y cambiar los datos de práctica (todos ficticios). Está explicado en `despliegue/railway/README.md`, con la forma de cambiar las claves.
+
+**No comprobado en este hito.** La prueba de aceptación y el recorrido con Playwright no se corrieron contra la nube (necesitan `psql` dentro del contenedor). No se probó que los datos sobrevivan a un nuevo despliegue de `db` en Railway, ni el procedimiento de «volver a los datos iniciales» del README de despliegue. No se midió el costo: Railway cobra por uso.
+
+**Siguiente paso (del equipo).** Nombres de los ponentes, lecciones aprendidas, ensayo cronometrado y decidir si se cambian las claves de demostración en la nube.
 
 ---
 
