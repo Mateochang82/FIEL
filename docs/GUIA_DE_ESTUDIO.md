@@ -1,4 +1,4 @@
-# Guía de estudio de Umbral
+# Guía de estudio de Fiel
 
 Esta guía explica el sistema completo para la sustentación. Está escrita para leerla con el proyecto encendido al lado: cada afirmación se puede comprobar en la web, en la API o en `psql`. Los comandos están en `docs/CHULETA_TERMINAL.md` y las respuestas cortas en `docs/PREGUNTAS.md`.
 
@@ -8,7 +8,7 @@ Si solo hay tiempo para una idea, es esta: **la lógica vive en la base de datos
 
 Una empresa que presta dinero necesita decidir rápido y siempre con el mismo criterio. Cuando la decisión depende de quién atiende, aparecen tres problemas: dos solicitudes iguales reciben respuestas distintas, nadie puede explicar después por qué se aprobó un crédito y la mora se descubre tarde.
 
-Umbral resuelve eso con seis pasos, y en cada uno actúa un objeto de la base:
+Fiel resuelve eso con seis pasos, y en cada uno actúa un objeto de la base:
 
 | Paso | Qué pasa | Objeto de la base |
 |------|----------|-------------------|
@@ -356,12 +356,27 @@ Las tres ideas del backend, que se repiten en todas las rutas:
 |---------|---------|
 | `index.html`, `css/portada.css`, `js/portada.js` | La portada pública |
 | `ingresar.html`, `js/ingresar.js` | El inicio de sesión |
-| `plataforma.html`, `js/plataforma/principal.js` | La plataforma: menú, rutas y control por rol |
+| `plataforma.html`, `js/plataforma/principal.js` | La plataforma: pestañas, rutas y control por rol |
 | `js/plataforma/api.js` | La única función que llama a la API |
 | `js/plataforma/ui.js` | Avisos, diálogos, formularios y tablas |
 | `js/plataforma/vistas/` | Una pantalla por archivo |
 
 La plataforma está protegida dos veces: el servidor no entrega `plataforma.html` sin una sesión válida, y cada llamada a la API vuelve a validar la sesión en la base.
+
+**Cómo se lee la interfaz.** Toda la web es un formulario preimpreso guardado en una carpeta de manila. Sirve para explicar la base de datos con lo que se ve:
+
+| Lo que se ve | Qué es en la base |
+|--------------|-------------------|
+| Pestañas de la carpeta | Las pantallas. Un rol solo ve las pestañas que puede usar |
+| Líneas, casillas, rótulos y bandas en azul (tinta de imprenta) | El esquema: lo que es igual para todas las filas. El rótulo de una casilla es el nombre de una columna |
+| Lo escrito en negro (tinta de máquina) | Los datos: el contenido de una fila |
+| Casilla con X | Un valor verdadero: la regla aplica, la opción está elegida |
+| Sellos (APROBADA, VENCIDA, RIESGO ALTO) | El estado de una fila. El sello grande de la solicitud lo pone la base al evaluar |
+| Verde, ámbar y rojo | Solo riesgo: bajo, medio y alto |
+| El desprendible «Copia fiel» al pie de cada pantalla | La consulta de `psql` que muestra lo mismo que la pantalla |
+| La marca negra sobre la escala de puntaje | El fiel: señala el puntaje exacto y en qué zona cae |
+
+**Por qué se llama Fiel.** Por tres sentidos de la palabra: el fiel de la balanza (la aguja que marca el punto exacto), «copia fiel» (la pantalla muestra lo que hay en la base) y fiel a las reglas (las mismas para todos los clientes).
 
 ## 8. Qué pasa por dentro al pulsar cada botón
 
@@ -514,6 +529,6 @@ Las dos levantan un proyecto Compose aislado, con volumen nuevo, y lo eliminan a
 ## 13. Diferencias con la guía oficial y pendientes
 
 - La guía habla de equipos de 6 y de 15 a 20 minutos. El equipo expone con 5 ponentes en unos 10 minutos.
-- El nombre «Umbral» es de trabajo. Se cambia en `app/marca.json`.
+- El nombre «Fiel» lo eligió el equipo el 1 de diciembre de 2026. Está en `app/marca.json`, junto con el titular de la portada y la explicación del nombre.
 - Faltan los nombres de los integrantes en la presentación y en el guion.
 - Los pendientes del equipo están al comienzo de `ESTADO.md`.

@@ -185,7 +185,10 @@ export async function solicitud(ctx) {
         h("td", {}, h("span", { class: "fuerte" }, r.codigo), " ", r.regla),
         h("td", { class: "num" }, conUnidad(r.valor_observado, unidadDe[r.variable])),
         h("td", { class: "num opcional" }, `${r.operador} ${numero(r.umbral, Number.isInteger(Number(r.umbral)) ? 0 : 2)}`),
-        h("td", { class: "opcional" }, r.aplica ? h("span", { class: "marca-si", title: "La condición se cumple" }, icono("si", "icono icono--chico")) : h("span", { class: "marca-no", title: "La condición no se cumple" }, icono("no", "icono icono--chico"))),
+        // Casilla «Aplica»: con X si la condición se cumple, vacía si no (como en un formulario).
+        h("td", { class: "opcional" }, r.aplica
+          ? h("span", { class: "marca-si", role: "img", "aria-label": "Sí aplica", title: "La condición se cumple" })
+          : h("span", { class: "marca-no", role: "img", "aria-label": "No aplica", title: "La condición no se cumple" })),
         h("td", { class: "num puntos", data: { signo: r.puntos_obtenidos < 0 ? "menos" : null } }, r.aplica ? (r.puntos_obtenidos > 0 ? `+${r.puntos_obtenidos}` : `−${Math.abs(r.puntos_obtenidos)}`) : "0"));
       return { tr, r };
     });

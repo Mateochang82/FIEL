@@ -4,8 +4,10 @@
 //   confirmar()     diálogo de «¿seguro?» antes de una acción que no se puede deshacer
 //   abrirCajon()    panel lateral con un formulario
 //   tabla()         tabla con filas que entran escalonadas
-//   enLaBase()      bloque «Ver en la base» con el comando de psql equivalente
-//   etiquetas       estado de solicitud, nivel de riesgo, situación de crédito…
+//   hoja()          sección del formulario: banda impresa, instrucciones y contenido
+//   ficha()         casillas de datos: rótulo impreso arriba, dato escrito debajo
+//   enLaBase()      bloque «Copia fiel»: el comando de psql que muestra lo mismo que la pantalla
+//   etiquetas       sellos de estado: solicitud, nivel de riesgo, situación de crédito…
 // =====================================================================================
 import { agregar, h, icono } from "/js/nucleo/util.js";
 import { ErrorApi } from "./api.js";
@@ -57,7 +59,7 @@ export function bloqueSql(sentencia) {
 
 export function enLaBase(sentencias, nota = "Abre psql con: docker compose exec db psql -U creditos_owner -d creditos") {
   return h("details", { class: "en-la-base" },
-    h("summary", {}, icono("base", "icono icono--chico"), "Ver esto mismo en la base de datos (psql)", icono("ir", "icono icono--chico")),
+    h("summary", {}, h("span", { class: "etiqueta" }, "Copia fiel"), "Ver esto mismo en la base de datos (psql)", icono("ir", "icono icono--chico")),
     h("div", { class: "en-la-base__cuerpo" }, sentencias.map(bloqueSql), h("p", {}, nota)));
 }
 
@@ -187,9 +189,11 @@ export function tabla({ columnas, filas, alPulsar = null, vacio = "No hay regist
       pie && h("tfoot", {}, pie)));
 }
 
+/** Sección del formulario: banda impresa con el título, una línea de instrucciones y el contenido. */
 export function hoja({ titulo = null, descripcion = null, acciones = null, clase = "", sinMargen = false }, ...contenido) {
   return h("section", { class: `hoja ${clase}` },
-    titulo && h("div", { class: "hoja__cabeza" }, h("h2", {}, titulo), acciones, descripcion && h("p", {}, descripcion)),
+    titulo && h("div", { class: "hoja__cabeza banda" }, h("h2", {}, titulo), acciones),
+    titulo && descripcion && h("p", { class: "hoja__nota" }, descripcion),
     h("div", { class: sinMargen ? "hoja__cuerpo hoja__cuerpo--sin-margen" : "hoja__cuerpo" }, contenido));
 }
 
@@ -198,7 +202,7 @@ export function ficha(pares) {
     h("div", {}, h("dt", {}, rotulo), h("dd", { class: grande ? "grande cifra" : "" }, valor ?? "–"))));
 }
 
-/** Grupo de filtros tipo «píldora». opciones: [{ valor, texto, cuenta }] */
+/** Grupo de opciones como casillas: la elegida queda marcada con X. opciones: [{ valor, texto, cuenta }] */
 export function filtros(opciones, actual, alCambiar) {
   const grupo = h("div", { class: "filtros", role: "group" });
   agregar(grupo, opciones.map((o) => h("button", {

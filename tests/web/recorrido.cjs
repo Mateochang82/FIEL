@@ -6,7 +6,7 @@
 //
 //   1. Páginas públicas a 1440, 1024 y 390 px, y con movimiento reducido
 //   2. Ingreso: clave errada, plataforma sin sesión, cierre de sesión
-//   3. Cada rol ve solo lo suyo (menú y rutas bloqueadas)
+//   3. Cada rol ve solo lo suyo (pestañas y rutas bloqueadas)
 //   4. Flujo por la interfaz: crear cliente → radicar → evaluar → decidir → desembolsar → pagar → corte de mora
 //   5. «Agregar → ver en la base → eliminar → ver en la base», y el caso en que la base impide eliminar
 //   6. Todas las pantallas de la plataforma a los tres anchos
@@ -77,7 +77,13 @@ function vigilar(pagina, donde) {
   pagina.on("console", (m) => { if (m.type() === "error") problemas.push(`${donde} · consola: ${m.text()}`); });
   pagina.on("pageerror", (e) => problemas.push(`${donde} · página: ${e.message}`));
   pagina.on("request", (r) => { if (!r.url().startsWith(BASE) && !r.url().startsWith("data:") && !r.url().startsWith("blob:")) problemas.push(`${donde} · recurso externo: ${r.url()}`); });
-  pagina.on("requestfailed", (r) => problemas.push(`${donde} · no cargó: ${r.url()}`));
+  // Una petición que el propio navegador cancela al cambiar de página (net::ERR_ABORTED; le pasa al ícono
+  // de la pestaña cuando se navega enseguida) no es un defecto. Un archivo que falta sí se detecta:
+  // responde 404 y deja un error en la consola, que se vigila arriba.
+  pagina.on("requestfailed", (r) => {
+    const motivo = r.failure()?.errorText ?? "";
+    if (motivo !== "net::ERR_ABORTED") problemas.push(`${donde} · no cargó: ${r.url()} (${motivo})`);
+  });
 }
 
 async function contexto(navegador, ancho, extra = {}) {
@@ -239,7 +245,7 @@ const irA = async (pagina, ruta) => { await pagina.evaluate((r) => { window.loca
     await entrarPorFormulario(pagina, rol);
     await quieto(pagina);
     const menu = (await pagina.locator("#menu a[data-menu]").allTextContents()).map((t) => t.replace(/\d+$/, "").trim());
-    ok(`${rol}: el menú muestra exactamente sus pantallas`, JSON.stringify(menu) === JSON.stringify(esperado[rol]), menu.join(", "));
+    ok(`${rol}: las pestañas muestran exactamente sus pantallas`, JSON.stringify(menu) === JSON.stringify(esperado[rol]), menu.join(", "));
     await captura(pagina, `1440-10-tablero-${rol.toLowerCase()}`);
 
     await irA(pagina, "#/usuarios");
@@ -526,7 +532,7 @@ const irA = async (pagina, ruta) => { await pagina.evaluate((r) => { window.loca
       await pagina.getByRole("button", { name: "Abrir el menú" }).click();
       await pagina.waitForTimeout(500);
       await captura(pagina, "390-64-menu-abierto");
-      ok("A 390 px el menú se abre como panel lateral", await pagina.locator("#lateral[data-abierto]").count() === 1);
+      ok("A 390 px las pestañas se vuelven un índice que se abre como panel", await pagina.locator("#lateral[data-abierto]").count() === 1);
     }
     await ctx.close();
   }

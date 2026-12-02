@@ -22,13 +22,17 @@ CACHE.mkdir(exist_ok=True)
 MARCA = json.loads((RAIZ / "app" / "marca.json").read_text(encoding="utf-8"))
 NOMBRE = MARCA["nombre"]
 
-# Colores (los mismos de la web: app/web/css/base.css)
-TINTA, TINTA_2, TINTA_3 = "#14342d", "#3f5d55", "#6b837c"
-PAPEL, HOJA, BLANCO = "#e7eeea", "#f6f9f7", "#ffffff"
+# Colores (los mismos de la web: app/web/css/base.css). La web es un formulario preimpreso:
+# tinta de imprenta azul para lo impreso (títulos, bandas, líneas), tinta de máquina negra para
+# el texto, papel para las hojas y manila para la carpeta. Verde, ámbar y rojo solo significan riesgo.
+TINTA = "#2330a5"                          # tinta de imprenta: títulos, bandas, encabezados de tabla y líneas
+TEXTO, TINTA_2, TINTA_3 = "#17171c", "#45485a", "#686b80"   # tinta de máquina: texto, texto secundario y de apoyo
+PAPEL, HOJA, BLANCO = "#e8d4a6", "#fdfcf8", "#ffffff"       # carpeta de manila (fondo), hoja y blanco
+VELO = "#eef0fa"                           # tinte suave de la tinta de imprenta (renglones alternos, zonas)
 BAJO, MEDIO, ALTO = "#2a9960", "#dc9c12", "#cd432d"
-BAJO_FONDO, MEDIO_FONDO, ALTO_FONDO = "#dbefe3", "#f8ebc9", "#f8dcd6"
-LINEA = "#c4d2cc"
-SEGURIDAD = "#5a4a8a"                      # solo en diagramas: distingue el esquema seguridad del de negocio
+BAJO_FONDO, MEDIO_FONDO, ALTO_FONDO = "#dff1e6", "#faedc9", "#f9dfd9"
+LINEA = "#b4b9e6"
+SEGURIDAD = "#8b2a73"                      # solo en diagramas: distingue el esquema seguridad del de negocio
 
 # Datos del curso y del equipo. Lo que el equipo no ha entregado queda marcado como pendiente.
 CURSO = "Bases de Datos, curso 2424"
@@ -116,7 +120,7 @@ _FUENTES = {
     "Archivo": {"wght": 420, "wdth": 100},
     "Archivo-Media": {"wght": 560, "wdth": 100},
     "Archivo-Negra": {"wght": 680, "wdth": 100},
-    "Archivo-Ancha": {"wght": 660, "wdth": 125},
+    "Archivo-Titulo": {"wght": 800, "wdth": 68},        # estrecha y pesada: la voz de los títulos, como en la web
     "Archivo-Estrecha": {"wght": 480, "wdth": 84},
 }
 

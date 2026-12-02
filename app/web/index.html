@@ -10,15 +10,17 @@
   <link rel="stylesheet" href="/css/base.css">
   <link rel="stylesheet" href="/css/portada.css">
 </head>
+<!-- El nombre, el titular y la sección «Por qué se llama…» salen de app/marca.json (marcadores {{…}}). -->
 <body class="pagina-portada">
   <a class="saltar" href="#contenido">Saltar al contenido</a>
 
   <header class="barra" id="barra">
     <a class="marca" href="/" aria-label="{{NOMBRE}}, inicio">
-      <svg class="marca__signo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21h26"/><path d="M8 21V12m8 9V7m8 14v-5"/></svg>
+      <svg class="marca__signo" viewBox="0 0 32 32" aria-hidden="true"><path class="lleno" d="M16 17 10.5 5h11z"/><path d="M4 26h24M16 21v5M8 23v3M24 23v3"/></svg>
       <span class="marca__nombre">{{NOMBRE}}</span>
     </a>
     <nav class="barra__enlaces" aria-label="Secciones">
+      <a href="#nombre">El nombre</a>
       <a href="#recorrido">Cómo decide</a>
       <a href="#base">La base de datos</a>
       <a href="#roles">Quién puede qué</a>
@@ -28,13 +30,13 @@
   </header>
 
   <main id="contenido">
-    <!-- ============================ Portada: evaluador en vivo ============================ -->
+    <!-- ============================ Portada: un formulario que se llena y se sella ============================ -->
     <section class="portada" aria-labelledby="titulo">
       <div class="portada__texto">
-        <h1 class="titular" id="titulo">Cada solicitud de crédito cruza un umbral.</h1>
+        <h1 class="titular" id="titulo">{{TITULAR}}</h1>
         <p class="portada__bajada">
-          {{NOMBRE}} la evalúa con reglas que viven en la base de datos: calcula su puntaje de riesgo,
-          decide y deja escrito por qué.
+          {{NOMBRE}} evalúa cada solicitud de crédito con reglas que viven en la base de datos:
+          calcula su puntaje de riesgo, decide y deja escrito por qué.
         </p>
         <div class="portada__acciones">
           <a class="boton" href="/ingresar">Ingresar a la plataforma</a>
@@ -43,22 +45,31 @@
       </div>
 
       <div class="evaluador" id="evaluador">
+        <div class="banda">
+          <span class="banda__titulo">Evaluación de riesgo</span>
+          <span class="banda__dato">Solicitud de ejemplo</span>
+        </div>
+
         <div class="evaluador__cabeza">
-          <div class="evaluador__dial">
-            <canvas id="roseton" aria-hidden="true"></canvas>
-            <p class="evaluador__puntaje">
-              <span class="cifra titular" id="puntaje">0</span>
-              <span>puntos de riesgo</span>
-            </p>
+          <div class="evaluador__celda">
+            <span class="rotulo">Puntaje de riesgo</span>
+            <div class="evaluador__dial">
+              <canvas id="roseton" aria-hidden="true"></canvas>
+              <p class="evaluador__puntaje">
+                <span class="cifra titular" id="puntaje">0</span>
+                <span>puntos</span>
+              </p>
+            </div>
           </div>
-          <div class="evaluador__veredicto" aria-live="polite">
+          <div class="evaluador__celda evaluador__veredicto" aria-live="polite">
+            <span class="rotulo">Decisión</span>
             <span class="sello" id="sello" data-tono="bajo">Aprobada</span>
             <p id="veredicto">Riesgo bajo: se aprueba sin intervención.</p>
           </div>
         </div>
 
         <fieldset class="evaluador__reglas">
-          <legend>Una solicitud de ejemplo. Marca lo que sea cierto y mira cómo cambia la decisión.</legend>
+          <legend class="rotulo">Marca con una X lo que sea cierto y mira cómo cambia la decisión</legend>
           <label class="casilla"><input type="checkbox" data-regla="R01" data-puntos="20" checked><span>La cuota supera el 30 % del ingreso</span><b class="cifra">+20</b></label>
           <label class="casilla"><input type="checkbox" data-regla="R04" data-puntos="15"><span>La capacidad de pago cubre la cuota con poco margen</span><b class="cifra">+15</b></label>
           <label class="casilla"><input type="checkbox" data-regla="R06" data-puntos="15" data-excluye="R07" checked><span>Menos de un año de actividad</span><b class="cifra">+15</b></label>
@@ -68,13 +79,15 @@
           <label class="casilla"><input type="checkbox" data-regla="R10" data-puntos="30" data-requiere="R09"><span>La mora pasa de 30 días</span><b class="cifra">+30</b></label>
         </fieldset>
 
-        <div class="regla" id="regla">
-          <div class="regla__marca"></div>
-          <div class="regla__pista"><span></span><span></span><span></span></div>
-          <div class="regla__zonas">
-            <div><b>Bajo, de 0 a 29</b>Se aprueba sola</div>
-            <div><b>Medio, de 30 a 59</b>La decide una persona</div>
-            <div><b>Alto, desde 60</b>Se rechaza sola</div>
+        <div class="evaluador__escala">
+          <div class="regla" id="regla">
+            <div class="regla__marca"></div>
+            <div class="regla__pista"><span></span><span></span><span></span></div>
+            <div class="regla__zonas">
+              <div><b>Bajo, de 0 a 29</b>Se aprueba sola</div>
+              <div><b>Medio, de 30 a 59</b>La decide una persona</div>
+              <div><b>Alto, desde 60</b>Se rechaza sola</div>
+            </div>
           </div>
         </div>
 
@@ -83,6 +96,18 @@
           la página: lo hace la función <code>fn_puntaje_riesgo</code> dentro de PostgreSQL.
         </p>
       </div>
+    </section>
+
+    <!-- ============================ El nombre ============================ -->
+    <section class="seccion nombre" id="nombre" aria-labelledby="t-nombre">
+      <div class="seccion__cabeza">
+        <h2 class="titular" id="t-nombre">Por qué se llama {{NOMBRE}}</h2>
+      </div>
+      <dl class="nombre__sentidos">
+        <div><dt>{{PORQUE_1_TITULO}}</dt><dd>{{PORQUE_1_TEXTO}}</dd></div>
+        <div><dt>{{PORQUE_2_TITULO}}</dt><dd>{{PORQUE_2_TEXTO}}</dd></div>
+        <div><dt>{{PORQUE_3_TITULO}}</dt><dd>{{PORQUE_3_TEXTO}}</dd></div>
+      </dl>
     </section>
 
     <!-- ============================ Recorrido de una solicitud ============================ -->
@@ -133,7 +158,7 @@
     </section>
 
     <!-- ============================ La base de datos, en cifras reales ============================ -->
-    <section class="seccion base sobre-tinta" id="base" aria-labelledby="t-base">
+    <section class="seccion base sobre-imprenta" id="base" aria-labelledby="t-base">
       <div class="seccion__cabeza">
         <h2 class="titular" id="t-base">La lógica vive en la base de datos, no en la aplicación.</h2>
         <p>
@@ -204,7 +229,7 @@
             <p>Python y FastAPI. Sirve la API y esta página.</p>
           </div>
           <div class="diagrama__flecha" aria-hidden="true"><span>SQL</span></div>
-          <div class="diagrama__caja diagrama__caja--tinta">
+          <div class="diagrama__caja diagrama__caja--llena sobre-imprenta">
             <h3>db</h3>
             <p>PostgreSQL 16. Datos, reglas y auditoría. Su puerto no se publica.</p>
             <span class="diagrama__volumen">Volumen <code>pgdata</code>: los datos sobreviven aunque se recreen los contenedores.</span>

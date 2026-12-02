@@ -1,7 +1,7 @@
 // =====================================================================================
 // principal.js · Arranque de la plataforma
 //   1. Pregunta a la API quién es el usuario (GET /api/sesion). Sin sesión → /ingresar.
-//   2. Arma el menú según el nivel del rol: lo que el rol no puede usar NO se muestra.
+//   2. Arma las pestañas según el nivel del rol: lo que el rol no puede usar NO se muestra.
 //   3. Enrutador: cada dirección (#/clientes, #/solicitudes/12…) abre una pantalla.
 //      Si el rol no alcanza el nivel de la pantalla, la ruta se bloquea.
 //
@@ -69,27 +69,25 @@ const elVelo = document.getElementById("velo-menu");
 const botonMenu = document.getElementById("abrir-menu");
 const MARCA = document.body.dataset.marca;
 
-// ---- Menú lateral -----------------------------------------------------------------------
+// ---- Pestañas del archivador ----------------------------------------------------------------
+// En pantallas anchas son pestañas sobre la hoja; en angostas, el índice que abre «Abrir el menú».
 function armarMenu() {
   vaciar(elMenu);
   for (const grupo of MENU) {
     const visibles = grupo.enlaces.filter((e) => puede(e.nivel));     // lo que el rol no puede usar se esconde
     if (visibles.length === 0) continue;
-    elMenu.append(h("div", { class: "lateral__grupo" },
-      grupo.titulo && h("span", {}, grupo.titulo),
-      visibles.map((e) => h("a", { class: "lateral__enlace", href: `#/${e.id}`, data: { menu: e.id } },
-        icono(e.id), e.texto,
+    elMenu.append(h("div", { class: "pestanas__grupo", role: "group", "aria-label": grupo.titulo ?? "Operación" },
+      grupo.titulo && h("span", { class: "pestanas__titulo", "aria-hidden": "true" }, grupo.titulo),
+      visibles.map((e) => h("a", { class: "pestana", href: `#/${e.id}`, data: { menu: e.id } },
+        e.texto,
         e.contador && h("span", { class: "contador", hidden: true, data: { contador: e.contador, tono: e.tono } })))));
   }
-  elMenu.append(h("div", { class: "lateral__grupo" },
-    h("a", { class: "lateral__enlace", href: "/docs", target: "_blank", rel: "noopener" }, icono("solicitudes"), "API (Swagger)")));
 }
 
 function armarUsuario() {
   const u = sesion.usuario;
   agregar(vaciar(document.getElementById("usuario")), [
-    h("span", { class: "lateral__inicial", "aria-hidden": "true" }, u.nombre_usuario[0].toUpperCase()),
-    h("div", {},
+    h("div", { class: "carpeta__quien" },
       h("b", { title: u.nombre_completo }, u.nombre_usuario),
       h("small", {}, `${u.rol}, nivel ${u.nivel}`),
       h("small", {}, `La sesión vence a las ${hora(u.expira_en)}`)),
@@ -118,7 +116,7 @@ async function refrescarContadores() {
   } catch { /* los contadores son un adorno: si fallan, la pantalla sigue */ }
 }
 
-// Menú en pantallas angostas
+// Índice en pantallas angostas
 function alternarMenu(abrir) {
   elLateral.toggleAttribute("data-abierto", abrir);
   elVelo.hidden = !abrir;
@@ -158,6 +156,7 @@ function sinAcceso(nivel) {
   return {
     titulo: "Sin acceso",
     contenido: h("div", { class: "hoja sin-acceso" },
+      h("span", { class: "sello", data: { tono: "alto", golpe: true } }, "Acceso negado"),
       h("h2", {}, "Tu rol no puede abrir esta pantalla."),
       h("p", {}, `Se necesita nivel ${nivel} y tu rol (${sesion.usuario.rol}) tiene nivel ${sesion.usuario.nivel}. Aunque escribieras la dirección a mano, la base de datos rechazaría la consulta con el error RC403.`),
       h("p", {}, h("a", { class: "boton boton--linea", href: "#/tablero" }, "Volver al tablero"))),

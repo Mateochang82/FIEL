@@ -13,15 +13,20 @@
 <body class="pagina-plataforma" data-marca="{{NOMBRE}}">
   <div class="progreso" id="progreso" aria-hidden="true"></div>
 
-  <aside class="lateral sobre-tinta" id="lateral" aria-label="Navegación">
-    <a class="marca" href="#/tablero" aria-label="{{NOMBRE}}, tablero">
-      <svg class="marca__signo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21h26"/><path d="M8 21V12m8 9V7m8 14v-5"/></svg>
-      <span class="marca__nombre">{{NOMBRE}}</span>
-    </a>
-    <nav class="lateral__menu" id="menu"></nav>
-    <div class="lateral__usuario" id="usuario"></div>
+  <!-- La carpeta: el lomo (marca y usuario) y las pestañas del archivador. En pantallas angostas es el índice. -->
+  <aside class="carpeta" id="lateral" aria-label="Navegación">
+    <div class="carpeta__lomo">
+      <a class="marca" href="#/tablero" aria-label="{{NOMBRE}}, tablero">
+        <svg class="marca__signo" viewBox="0 0 32 32" aria-hidden="true"><path class="lleno" d="M16 17 10.5 5h11z"/><path d="M4 26h24M16 21v5M8 23v3M24 23v3"/></svg>
+        <span class="marca__nombre">{{NOMBRE}}</span>
+      </a>
+      <a class="carpeta__api" href="/docs" target="_blank" rel="noopener">API (Swagger)</a>
+      <div class="carpeta__usuario" id="usuario"></div>
+    </div>
+    <nav class="pestanas" id="menu" aria-label="Pantallas"></nav>
   </aside>
 
+  <!-- La hoja: el formulario de la pantalla abierta. -->
   <div class="cuerpo">
     <header class="cabecera">
       <button class="boton-icono cabecera__menu" id="abrir-menu" type="button" aria-label="Abrir el menú" aria-controls="lateral" aria-expanded="false">

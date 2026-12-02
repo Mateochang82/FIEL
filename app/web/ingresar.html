@@ -10,39 +10,43 @@
   <link rel="stylesheet" href="/css/ingresar.css">
 </head>
 <body class="pagina-ingreso">
-  <aside class="ingreso__lado sobre-tinta">
+  <aside class="ingreso__lado">
     <a class="marca" href="/" aria-label="{{NOMBRE}}, volver a la portada">
-      <svg class="marca__signo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21h26"/><path d="M8 21V12m8 9V7m8 14v-5"/></svg>
+      <svg class="marca__signo" viewBox="0 0 32 32" aria-hidden="true"><path class="lleno" d="M16 17 10.5 5h11z"/><path d="M4 26h24M16 21v5M8 23v3M24 23v3"/></svg>
       <span class="marca__nombre">{{NOMBRE}}</span>
     </a>
     <canvas class="ingreso__roseton" id="roseton" aria-hidden="true"></canvas>
-    <p class="ingreso__lema titular">{{LEMA}}</p>
+    <p class="ingreso__lema titular">{{TITULAR}}</p>
   </aside>
 
   <main class="ingreso__panel">
     <form class="ingreso__formulario" id="formulario" novalidate>
-      <h1 class="titular">Ingresar</h1>
-      <p class="apoyo">La plataforma solo se abre con una sesión válida.</p>
+      <div class="banda"><span class="banda__titulo">Ingreso a la plataforma</span></div>
+      <div class="ingreso__cuerpo">
+        <h1 class="titular">Ingresar</h1>
+        <p class="apoyo">La plataforma solo se abre con una sesión válida.</p>
 
-      <div class="campo">
-        <label for="usuario">Usuario</label>
-        <input id="usuario" name="usuario" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus>
+        <div class="ingreso__campos">
+          <div class="campo">
+            <label for="usuario">Usuario</label>
+            <input id="usuario" name="usuario" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus>
+          </div>
+          <div class="campo">
+            <label for="clave">Clave</label>
+            <input id="clave" name="clave" type="password" autocomplete="current-password" required>
+          </div>
+        </div>
+
+        <p class="ingreso__error" id="error" role="alert" hidden></p>
+
+        <button class="boton boton--ancho" type="submit" id="entrar">Ingresar</button>
       </div>
-      <div class="campo">
-        <label for="clave">Clave</label>
-        <input id="clave" name="clave" type="password" autocomplete="current-password" required>
-      </div>
-
-      <p class="ingreso__error" id="error" role="alert" hidden></p>
-
-      <button class="boton boton--ancho" type="submit" id="entrar">Ingresar</button>
-
       <p class="ingreso__nota">
         Los usuarios de demostración y sus claves están en el archivo <code>sql/usuarios_demo.csv</code> del repositorio.
         La clave se compara dentro de la base de datos contra su hash bcrypt.
       </p>
-      <a class="ingreso__volver" href="/">Volver a la portada</a>
     </form>
+    <a class="ingreso__volver" href="/">Volver a la portada</a>
   </main>
 
   <script type="module" src="/js/ingresar.js"></script>

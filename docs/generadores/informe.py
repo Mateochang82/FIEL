@@ -20,7 +20,7 @@ from .contenido import JUSTIFICACION
 from .markdown_generado import comprobar_justificaciones
 
 MAX_PAGINAS = 5
-TINTA, TINTA_2, LINEA, HOJA = (colors.HexColor(c) for c in (base.TINTA, base.TINTA_2, base.LINEA, base.HOJA))
+TINTA, TEXTO, TINTA_2, LINEA, HOJA = (colors.HexColor(c) for c in (base.TINTA, base.TEXTO, base.TINTA_2, base.LINEA, base.VELO))
 
 
 def _estilos():
@@ -28,15 +28,15 @@ def _estilos():
         pdfmetrics.registerFont(TTFont(nombre, str(ruta)))
     # Para que <b> y <i> dentro de un párrafo encuentren su variante.
     pdfmetrics.registerFontFamily("Archivo", normal="Archivo", bold="Archivo-Negra", italic="Archivo-Media", boldItalic="Archivo-Negra")
-    comun =dict(fontName="Archivo", textColor=TINTA, alignment=TA_LEFT)
+    comun =dict(fontName="Archivo", textColor=TEXTO, alignment=TA_LEFT)
     return {
-        "titulo": ParagraphStyle("titulo", fontName="Archivo-Ancha", fontSize=19, leading=22, textColor=TINTA, spaceAfter=2),
+        "titulo": ParagraphStyle("titulo", fontName="Archivo-Titulo", fontSize=25, leading=25, textColor=TINTA, spaceAfter=2),
         "sub": ParagraphStyle("sub", fontName="Archivo", fontSize=9.2, leading=12, textColor=TINTA_2),
-        "h": ParagraphStyle("h", fontName="Archivo-Ancha", fontSize=11.2, leading=14, textColor=TINTA, spaceBefore=7, spaceAfter=3),
+        "h": ParagraphStyle("h", fontName="Archivo-Titulo", fontSize=13.6, leading=14, textColor=TINTA, spaceBefore=7, spaceAfter=3),
         "p": ParagraphStyle("p", fontSize=8.7, leading=11.6, spaceAfter=3.5, **comun),
         "vi": ParagraphStyle("vi", fontSize=8.7, leading=11.4, leftIndent=9, bulletIndent=1, spaceAfter=1.2, **comun),
         "celda": ParagraphStyle("celda", fontSize=7.3, leading=8.9, **comun),
-        "celda_n": ParagraphStyle("celda_n", fontName="Archivo-Media", fontSize=7.3, leading=8.9, textColor=TINTA),
+        "celda_n": ParagraphStyle("celda_n", fontName="Archivo-Media", fontSize=7.3, leading=8.9, textColor=TEXTO),
         "cab": ParagraphStyle("cab", fontName="Archivo-Negra", fontSize=7.3, leading=8.9, textColor=colors.white),
         "pie": ParagraphStyle("pie", fontName="Archivo", fontSize=7.4, leading=9.4, textColor=TINTA_2),
     }

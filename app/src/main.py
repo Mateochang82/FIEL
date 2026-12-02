@@ -16,6 +16,7 @@ Dónde está cada cosa:
   rutas/administracion.py  /api/tablero, usuarios, auditoria, sistema, publico
 """
 from contextlib import asynccontextmanager
+from html import escape
 
 import psycopg
 from fastapi import FastAPI, Request
@@ -165,11 +166,29 @@ def salud():
 # ---------------------------------------------------------------------------------------
 # Página web (archivos de app/web/). El nombre del producto se inserta al servir cada página.
 # ---------------------------------------------------------------------------------------
+def _marcadores() -> dict[str, str]:
+    """Convierte app/marca.json en marcadores para las páginas: {{NOMBRE}}, {{LEMA}}, {{TITULAR}},
+    {{PORQUE_1_TITULO}}, {{PORQUE_1_TEXTO}}… Así el nombre y los textos que juegan con él
+    están en un solo archivo y ninguna página los escribe a mano."""
+    marcadores = {}
+    for clave, valor in MARCA.items():
+        if isinstance(valor, str):
+            marcadores[clave.upper()] = valor
+        elif isinstance(valor, list):
+            for i, elemento in enumerate(valor, start=1):
+                for subclave, subvalor in elemento.items():
+                    marcadores[f"{clave}_{i}_{subclave}".upper()] = str(subvalor)
+    return {f"{{{{{clave}}}}}": escape(valor, quote=True) for clave, valor in marcadores.items()}
+
+
+MARCADORES = _marcadores()
+
+
 def _pagina(archivo: str) -> str:
-    html = (WEB / archivo).read_text(encoding="utf-8")
-    return (html.replace("{{NOMBRE}}", MARCA["nombre"])
-                .replace("{{LEMA}}", MARCA["lema"])
-                .replace("{{DESCRIPCION}}", MARCA["descripcion"]))
+    pagina = (WEB / archivo).read_text(encoding="utf-8")
+    for marcador, valor in MARCADORES.items():
+        pagina = pagina.replace(marcador, valor)
+    return pagina
 
 
 def _hay_sesion(peticion: Request) -> bool:

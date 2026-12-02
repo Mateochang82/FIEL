@@ -160,11 +160,11 @@ def _dibujar(destino, completo: bool):
     for t, (x, yb, an, al) in caja.items():
         es_seg = POSICIONES[t][0] == "s"
         color = base.SEGURIDAD if es_seg else base.TINTA
-        ax.add_patch(FancyBboxPatch((x, yb), an, al, boxstyle="round,pad=0,rounding_size=0.1", fc=base.BLANCO, ec=color, lw=1.4, zorder=3))
-        ax.add_patch(FancyBboxPatch((x, yb + al - CABEZA), an, CABEZA, boxstyle="round,pad=0,rounding_size=0.1", fc=color, ec=color, lw=1.4, zorder=3))
+        ax.add_patch(FancyBboxPatch((x, yb), an, al, boxstyle="round,pad=0,rounding_size=0.02", fc=base.BLANCO, ec=color, lw=1.4, zorder=3))
+        ax.add_patch(FancyBboxPatch((x, yb + al - CABEZA), an, CABEZA, boxstyle="round,pad=0,rounding_size=0.02", fc=color, ec=color, lw=1.4, zorder=3))
         ax.add_patch(plt.Rectangle((x, yb + al - CABEZA), an, CABEZA * 0.5, fc=color, ec="none", zorder=3))
-        ax.text(x + 0.16, yb + al - CABEZA / 2, t, fontsize=11.5 * k, color=base.BLANCO, fontfamily="Archivo-Ancha", va="center", zorder=4)
-        ax.text(x + an - 0.14, yb + al - CABEZA / 2, f"{cat['filas'].get(t, 0)} filas" if completo else "", fontsize=7.2, color="#d8e4df",
+        ax.text(x + 0.16, yb + al - CABEZA / 2, t, fontsize=13 * k, color=base.BLANCO, fontfamily="Archivo-Titulo", va="center", zorder=4)
+        ax.text(x + an - 0.14, yb + al - CABEZA / 2, f"{cat['filas'].get(t, 0)} filas" if completo else "", fontsize=7.2, color="#d9dcf6",
                 fontfamily="Archivo", va="center", ha="right", zorder=4)
         for c in visibles[t]:
             yc = y_col[t][c["columna"]]
@@ -178,7 +178,7 @@ def _dibujar(destino, completo: bool):
                 ax.text(x + an - 0.14, yc, c["tipo"], fontsize=7.2, color=base.TINTA_3, fontfamily="Archivo-Estrecha", va="center", ha="right", zorder=4)
 
     # ---- título, rótulos de esquema y leyenda ---------------------------------------------------
-    texto(X["s"], H - 0.55, f"Diagrama entidad-relación de {base.NOMBRE}", 21 / k, fuente="Archivo-Ancha")
+    texto(X["s"], H - 0.55, f"Diagrama entidad-relación de {base.NOMBRE}", 27 / k, fuente="Archivo-Titulo")
     texto(X["s"], H - 0.98, f"Generado desde la base en vivo el {dt.date.today():%d/%m/%Y}: {cat['motor']}, {len(tablas)} tablas, "
           f"{len(cat['foraneas'])} claves foráneas." + ("" if completo else "  Vista resumida: solo columnas clave. El diagrama completo es docs/diagrama_er.png"),
           10.5 / k, color=base.TINTA_2)

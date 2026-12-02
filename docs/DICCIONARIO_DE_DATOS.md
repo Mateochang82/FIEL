@@ -255,7 +255,7 @@ Filas al generar: 3.
 
 Sesiones abiertas. Solo se guarda el hash SHA-256 del token; el token lo tiene únicamente el navegador o el cliente de la API.
 
-Filas al generar: 0.
+Filas al generar: 1.
 
 | Columna | Tipo | Claves | Obligatoria | Descripción |
 |---------|------|--------|-------------|-------------|

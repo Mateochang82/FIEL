@@ -242,7 +242,7 @@ def main():
     sin_nombre = [n for n in ("README.md", "docs/GUIA_DE_ESTUDIO.md", "docs/informe.pdf", "docs/presentacion.pptx", "docs/Manual_de_uso.docx",
                               "docs/Guion_5_ponentes_10_minutos.docx") if MARCA not in fuentes[n]]
     ok(f"El nombre «{MARCA}» (app/marca.json) aparece en los documentos principales", not sin_nombre, ", ".join(sin_nombre))
-    # Solo se revisan las páginas HTML: en los formularios «Umbral» también es una palabra del negocio (el umbral de una regla).
+    # Solo se revisan las páginas HTML: el nombre y los textos que juegan con él salen de app/marca.json (marcadores {{…}}).
     escrito_en_web = [n for n, texto in codigo.items() if n.endswith(".html") and re.search(rf"\b{re.escape(MARCA)}\b", texto)]
     ok("En las páginas HTML el nombre no está escrito a mano: sale de {{NOMBRE}} (app/marca.json)", not escrito_en_web, ", ".join(escrito_en_web))
     viejo = [n for n, texto in {**fuentes, **codigo}.items() if re.search(r"\bEquipa\b|prestamos_app|prestamo\b", texto) and n not in ("docs/MATRIZ_REQUISITOS.md",)]

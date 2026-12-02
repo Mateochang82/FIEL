@@ -42,7 +42,7 @@ Cada requisito de la guía del curso y cada punto del encargo, con el archivo do
 | Punto | Dónde está | Prueba | Estado |
 |-------|------------|--------|--------|
 | Hacer las preguntas una sola vez, todas juntas | `ESTADO.md`, tabla «Pendientes del equipo» | Enviadas el 2026-12-01 | Cumplido |
-| Nombre del sistema: tres propuestas; cambiable en un solo lugar | `app/marca.json` (nombre de trabajo «Umbral») | Coherencia | Pendiente del equipo |
+| Nombre del sistema: propuestas al equipo; cambiable en un solo lugar | `app/marca.json` («Fiel», elegido por el equipo el 2026-12-01) | Coherencia | Cumplido |
 | Qué es «ACM system» | No se usó: sin respuesta se diseñó un sistema propio | – | Pendiente del equipo |
 | Enlace de la referencia de animación | No se usó: el movimiento se diseñó sin ella | – | Pendiente del equipo |
 | 5 ponentes y unos 10 minutos, con constancia de la diferencia | `README.md`; guion; `ESTADO.md` | Lectura | Cumplido |
@@ -144,7 +144,7 @@ Cada requisito de la guía del curso y cada punto del encargo, con el archivo do
 | Punto | Dónde está | Prueba | Estado |
 |-------|------------|--------|--------|
 | Mapa de carpetas y tabla pantalla, botón, ruta, objeto, tabla | `README.md`; `docs/GUIA_DE_ESTUDIO.md` §7 | Coherencia | Cumplido |
-| Portada y plataforma con nombre, paleta y tipografía nuevos | `app/web/`; decisiones en `ESTADO.md` | Web §1 y §6 (capturas) | Cumplido |
+| Portada y plataforma con nombre, paleta y tipografía nuevos | `app/web/`; decisiones en `ESTADO.md`, hito 9 (formulario preimpreso) | Web §1 y §6 (capturas) | Cumplido |
 | Transiciones, entradas escalonadas, scroll, cifras y gráficas animadas, microinteracciones, estados de carga | `app/web/css/`, `app/web/js/` | Web §1 | Cumplido sin la referencia del equipo |
 | Respeta `prefers-reduced-motion` | `app/web/css/base.css`; `guilloche.js` | Web §1 | Cumplido |
 | Indicadores de cartera y mora; semáforo de riesgo | Pantalla Tablero | Web §6 | Cumplido |

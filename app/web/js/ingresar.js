@@ -7,7 +7,8 @@
 // =====================================================================================
 import { crearRoseton } from "/js/nucleo/guilloche.js";
 
-crearRoseton(document.getElementById("roseton"), { capas: 22, lobulos: 14, tintaFija: "rgba(246, 249, 247, .34)" });
+// Rosetón de seguridad impreso sobre la carpeta, en tinta de imprenta (la de css/base.css).
+crearRoseton(document.getElementById("roseton"), { capas: 22, lobulos: 14, tintaFija: "rgba(35, 48, 165, .3)" });
 
 const formulario = document.getElementById("formulario");
 const boton = document.getElementById("entrar");

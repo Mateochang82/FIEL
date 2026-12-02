@@ -1,35 +1,41 @@
 /* =====================================================================================
-   ingresar.css · Página de inicio de sesión (ingresar.html)
-   Dos mitades: a la izquierda la marca sobre tinta con el rosetón; a la derecha el formulario.
+   ingresar.css · Página de inicio de sesión (ingresar.html) y página 404
+   Sobre la carpeta de manila: a la izquierda la marca y el rosetón de seguridad impreso;
+   a la derecha, la hoja con el formulario de ingreso.
    ===================================================================================== */
 
-.pagina-ingreso { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); min-height: 100vh; }
+.pagina-ingreso { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); min-height: 100vh; background: var(--carpeta); }
 
 .ingreso__lado {
   position: relative; overflow: hidden;
   display: flex; flex-direction: column; justify-content: space-between;
   padding: clamp(1.5rem, 4vw, 3rem);
-  background: var(--tinta); color: var(--hoja);
+  border-right: 1px solid var(--imprenta);
 }
-.marca { display: inline-flex; align-items: center; gap: .55rem; text-decoration: none; position: relative; z-index: 1; align-self: flex-start; }
-.marca__signo { width: 1.7rem; height: 1.7rem; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
-.marca__nombre { font-stretch: 125%; font-weight: 700; font-size: var(--t-20); letter-spacing: -.02em; }
+.ingreso__lado .marca { position: relative; z-index: 1; align-self: flex-start; }
 
 .ingreso__roseton {
-  position: absolute; left: 50%; top: 50%; width: min(120%, 46rem); aspect-ratio: 1;
-  transform: translate(-50%, -50%); opacity: .55; pointer-events: none;
+  position: absolute; left: 50%; top: 46%; width: min(118%, 46rem); aspect-ratio: 1;
+  transform: translate(-50%, -50%); pointer-events: none;
 }
-.ingreso__lema { position: relative; z-index: 1; max-width: 22rem; font-size: clamp(1.5rem, 2.6vw, 2.3rem); }
+.ingreso__lema { position: relative; z-index: 1; max-width: 26rem; font-size: clamp(2.2rem, 4.4vw, 4.2rem); color: var(--imprenta); }
 
-.ingreso__panel { display: grid; place-items: center; padding: clamp(1.5rem, 5vw, 4rem); }
-.ingreso__formulario { width: min(100%, 23rem); display: grid; gap: var(--e-4); animation: llegar 600ms var(--sale) both; }
-.ingreso__formulario h1 { font-size: clamp(2rem, 3.6vw, 2.9rem); }
-.ingreso__formulario > .apoyo { margin-top: calc(var(--e-2) * -1); margin-bottom: var(--e-2); }
-@keyframes llegar { from { opacity: 0; transform: translateY(14px); } }
+.ingreso__panel { display: grid; place-content: center; justify-items: start; gap: var(--e-4); padding: clamp(1.5rem, 5vw, 4rem); background: var(--carpeta-clara); }
+.ingreso__formulario {
+  width: min(100vw - 3rem, 25rem);
+  background: var(--papel); border: 1px solid var(--imprenta);
+  box-shadow: 7px 7px 0 -1px var(--carpeta), 7px 7px 0 0 var(--imprenta), 0 34px 50px -36px rgba(84, 58, 0, .7);
+  animation: llegar 600ms var(--sale) both;
+}
+.ingreso__cuerpo { display: grid; gap: var(--e-4); padding: var(--e-5) var(--e-5) var(--e-5); }
+.ingreso__cuerpo h1 { font-size: clamp(2.6rem, 4.6vw, 3.6rem); color: var(--imprenta); }
+.ingreso__cuerpo > .apoyo { margin-top: calc(var(--e-3) * -1); }
+.ingreso__campos > .campo + .campo { margin-top: -1px; }
+@keyframes llegar { from { opacity: 0; transform: translateY(14px) rotate(-.6deg); } }
 
 .ingreso__error {
-  padding: .6rem .8rem; border-radius: var(--radio-control);
-  background: var(--alto-fondo); color: var(--alto-texto); font-size: var(--t-14); font-weight: 540;
+  padding: .55rem .75rem; border-left: 4px solid var(--alto);
+  background: var(--alto-fondo); color: var(--alto-texto); font-size: var(--t-14); font-weight: 560;
 }
 /* Clave incorrecta: el formulario niega con la cabeza. */
 .ingreso__formulario[data-negado] { animation: negar 320ms var(--va-y-viene); }
@@ -38,15 +44,16 @@
   60% { transform: translateX(-4px); } 80% { transform: translateX(2px); }
 }
 
-.ingreso__nota { margin-top: var(--e-2); padding-top: var(--e-4); border-top: 1px solid var(--linea); font-size: var(--t-13); color: var(--tinta-3); }
-.ingreso__nota code { font-family: inherit; font-stretch: 84%; font-weight: 560; padding: .08em .4em; border-radius: 5px; background: var(--velo); white-space: nowrap; }
-.ingreso__volver { font-size: var(--t-14); color: var(--tinta-2); justify-self: start; }
+.ingreso__nota { padding: var(--e-3) var(--e-5) var(--e-4); border-top: 1px dashed var(--linea-fuerte); font-size: var(--t-13); color: var(--maquina-3); }
+.ingreso__nota code { white-space: nowrap; }
+.ingreso__volver { font-stretch: 84%; font-weight: 600; font-size: var(--t-14); color: var(--imprenta); }
 
 @media (max-width: 820px) {
   .pagina-ingreso { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
-  .ingreso__lado { min-height: 11rem; gap: var(--e-5); }
-  .ingreso__roseton { width: 26rem; left: 78%; }
-  .ingreso__lema { font-size: var(--t-20); max-width: 16rem; }
+  .ingreso__lado { min-height: 11rem; gap: var(--e-5); border-right: 0; border-bottom: 1px solid var(--imprenta); }
+  .ingreso__roseton { width: 19rem; left: 92%; top: 30%; }
+  .ingreso__lema { font-size: var(--t-31); max-width: 15rem; }
+  .ingreso__panel { place-content: start center; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ingreso__formulario[data-negado] { animation: none; }

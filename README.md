@@ -1,10 +1,14 @@
-# Umbral · Gestión de riesgo crediticio
+# Fiel · Gestión de riesgo crediticio
 
 Proyecto Final de Bases de Datos, curso 2424, Universidad del Norte.
 
-Umbral es un sistema para una empresa que otorga créditos: **recibe solicitudes, evalúa el riesgo con reglas automáticas, decide, desembolsa, registra pagos y detecta la mora**, dejando constancia de cada paso. La lógica vive en la base de datos (PostgreSQL 16): funciones, procedimientos, vistas y triggers. La aplicación no decide nada; le pregunta a la base.
+Fiel es un sistema para una empresa que otorga créditos: **recibe solicitudes, evalúa el riesgo con reglas automáticas, decide, desembolsa, registra pagos y detecta la mora**, dejando constancia de cada paso. La lógica vive en la base de datos (PostgreSQL 16): funciones, procedimientos, vistas y triggers. La aplicación no decide nada; le pregunta a la base.
 
-> «Umbral» es el nombre de trabajo. El nombre del producto está en un solo lugar: `app/marca.json`.
+> El nombre «Fiel» lo eligió el equipo el 1 de diciembre de 2026. Está en un solo lugar: `app/marca.json`, junto con el titular de la portada y la explicación del nombre. Las páginas lo toman de ahí.
+
+**Por qué Fiel.** El fiel es la aguja de la balanza, la que marca el punto exacto: aquí es la marca negra que señala el puntaje sobre la escala de riesgo. También es «copia fiel»: lo que muestra cada pantalla es lo que hay en la base, y todas traen la consulta para comprobarlo en `psql`. Y fiel a las reglas: las mismas para todos los clientes.
+
+**Cómo se ve.** Toda la interfaz es un formulario preimpreso guardado en una carpeta de manila, con pestañas de archivador. Lo impreso en azul (líneas, casillas, rótulos y bandas) es la estructura, es decir, el esquema; lo escrito en negro son los datos. Una casilla con X significa «sí», los estados son sellos, y el verde, el ámbar y el rojo solo significan riesgo.
 
 ## Qué hay aquí
 
@@ -111,8 +115,8 @@ app/
     plataforma.html         plataforma (el servidor solo la entrega con sesión válida)
     css/                    base.css, portada.css, ingresar.css, plataforma.css
     js/portada.js, js/ingresar.js
-    js/nucleo/              util.js (formatos y DOM) y guilloche.js (rosetón animado)
-    js/plataforma/          principal.js (menú y rutas), api.js, ui.js y una pantalla por archivo en vistas/
+    js/nucleo/              util.js (formatos y DOM) y guilloche.js (rosetón de seguridad animado)
+    js/plataforma/          principal.js (pestañas y rutas), api.js, ui.js y una pantalla por archivo en vistas/
     fonts/, img/, vendor/   fuente Archivo, íconos y Swagger UI: todo dentro del proyecto
 scripts/
   abrir_todo.ps1            deja todo abierto antes de exponer

@@ -21,6 +21,7 @@ from .contenido import CONCLUSIONES, REPARTO
 
 TINTA = RGBColor.from_string(base.TINTA.lstrip("#").upper())
 TINTA_2 = RGBColor.from_string(base.TINTA_2.lstrip("#").upper())
+TEXTO = RGBColor.from_string(base.TEXTO.lstrip("#").upper())
 FUENTE = "Segoe UI"
 
 
@@ -35,7 +36,7 @@ def _documento(titulo, subtitulo):
     normal = doc.styles["Normal"]
     normal.font.name = FUENTE
     normal.font.size = Pt(10.5)
-    normal.font.color.rgb = TINTA
+    normal.font.color.rgb = TEXTO
     normal.element.rPr.rFonts.set(qn("w:eastAsia"), FUENTE)
     for nivel, tam in ((1, 18), (2, 14), (3, 11.5)):
         estilo = doc.styles[f"Heading {nivel}"]
@@ -229,7 +230,13 @@ def manual():
       "desembolsa, registra pagos y detecta la mora. Cada paso queda registrado: quién lo hizo, cuándo y con qué resultado.")
     P("La decisión no la toma la página web ni la aplicación: la toma la base de datos, con reglas que un administrador puede cambiar. "
       "Por eso cada resultado se puede explicar regla por regla.")
-    _captura(doc, "1440-01-portada.png", "La portada es pública. Su evaluador de ejemplo muestra cómo las reglas suman puntos y cambian la decisión.")
+    _captura(doc, "1440-01-portada.png", "La portada es pública. Su formulario de ejemplo muestra cómo las reglas suman puntos y cambian la decisión.")
+    sentidos = base.MARCA.get("porque", [])
+    if sentidos:
+        P(f"**Por qué se llama {base.NOMBRE}.** " + " ".join(f"**{s['titulo']}.** {s['texto']}" for s in sentidos))
+    P("**Cómo se lee la pantalla.** Toda la interfaz es un formulario preimpreso guardado en una carpeta. Las pestañas de arriba son las pantallas. "
+      "Lo impreso en azul (líneas, casillas y rótulos) es la estructura, igual para todas las filas; lo escrito en negro son los datos. "
+      "Una casilla con X significa «sí». Los sellos dicen el estado, y el verde, el ámbar y el rojo solo se usan para el riesgo: bajo, medio y alto.")
 
     doc.add_heading("2. Quién lo usa", level=1)
     P("Hay tres roles. Cada nivel incluye lo que puede hacer el anterior.")
@@ -239,7 +246,7 @@ def manual():
     doc.add_heading("3. Cómo entrar y cómo salir", level=1)
     P("Abrir `http://127.0.0.1:8000/` y pulsar **Ingresar**. Sin una sesión válida la plataforma no abre: el servidor devuelve a la página de ingreso.")
     _captura(doc, "1440-04-ingresar.png", "Página de ingreso. La clave se compara dentro de la base de datos contra su hash bcrypt.")
-    P("Para salir, pulsar el ícono de la esquina inferior izquierda, junto al nombre del usuario. La base borra la sesión y ese acceso deja de servir.")
+    P("Para salir, pulsar el ícono de la esquina superior derecha, junto al nombre del usuario. La base borra la sesión y ese acceso deja de servir.")
     P("Si se escribe mal la clave cinco veces seguidas, la cuenta se bloquea cinco minutos. Un administrador puede desbloquearla en la pantalla Usuarios.")
 
     doc.add_heading("4. El tablero", level=1)
@@ -311,9 +318,12 @@ def manual():
 # ---------------------------------------------------------------------------------------
 # 3. Guion de la exposición
 # ---------------------------------------------------------------------------------------
+# Una frase que explica el nombre, armada con los títulos de «porque» de app/marca.json.
+_SENTIDOS = [s["titulo"][0].lower() + s["titulo"][1:] for s in base.MARCA.get("porque", [])]
+PORQUE = (f"El nombre viene de {len(_SENTIDOS)} ideas: " + ", ".join(_SENTIDOS[:-1]) + f" y {_SENTIDOS[-1]}.") if len(_SENTIDOS) > 1 else ""
 GUION = [
     (1, "Problema y solución", "1:15", "Diapositivas 1 a 3", [
-        ("Buenos días. Somos el equipo de «NOMBRE». Una empresa que presta dinero necesita decidir rápido y siempre con el mismo criterio.",
+        ("Buenos días. Somos el equipo de «NOMBRE». PORQUE Una empresa que presta dinero necesita decidir rápido y siempre con el mismo criterio.",
          "Diapositiva 1 (portada)."),
         ("Cuando la decisión depende de quién atiende pasan tres cosas: dos solicitudes iguales reciben respuestas distintas, nadie puede explicar "
          "después por qué se aprobó un crédito, y la mora se descubre tarde.", "Diapositiva 2."),
@@ -406,7 +416,7 @@ def guion():
     for numero, momento, tiempo, apoyo, pasos, frase in GUION:
         doc.add_heading(f"{base.PONENTES[numero - 1]}: {momento} ({tiempo})", level=2)
         P(f"Apoyo: {apoyo}.")
-        _tabla(doc, [["Lo que digo", "Lo que hago en pantalla"]] + [[digo.replace("NOMBRE", base.NOMBRE), hago] for digo, hago in pasos], anchos=[10, 6.5], tam=9.5)
+        _tabla(doc, [["Lo que digo", "Lo que hago en pantalla"]] + [[digo.replace("PORQUE", PORQUE).replace("NOMBRE", base.NOMBRE), hago] for digo, hago in pasos], anchos=[10, 6.5], tam=9.5)
         if frase:
             P(f"**Frase de paso:** «{frase}»")
 

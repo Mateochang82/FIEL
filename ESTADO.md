@@ -5,17 +5,18 @@ Bitácora de trabajo por hitos. Cada hito anota **qué se ejecutó, qué resulta
 - **Proyecto:** Proyecto Final de Bases de Datos, curso 2424, Universidad del Norte.
 - **Tema:** automatización de la gestión de riesgo crediticio para empresas.
 - **Carpeta local:** `D:\Mateo\UNINORTE2026-2\BASE_DE_DATOS\proyecto-final-riesgo-crediticio`
-- **Nombre del producto:** pendiente de respuesta del equipo. Nombre de trabajo: «Umbral» (se cambia en un solo lugar: `app/marca.json`).
+- **Nombre del producto:** «Fiel», elegido por el equipo el 2026-12-01 (hito 9). Está en un solo lugar: `app/marca.json`. Hasta el hito 8 el nombre de trabajo fue «Umbral».
 - **Repositorio remoto:** pendiente (lo crea el equipo en GitHub y entrega la URL).
 
-## Resumen al 2026-12-01, 20:02
+## Resumen al 2026-12-01, 23:30
 
 | Qué | Estado |
 |-----|--------|
-| Hitos 0 a 8 | Terminados y registrados abajo, cada uno con su commit en la rama `main` (repositorio local) |
-| Prueba de aceptación | 163 de 163 (`tests/resultados/aceptacion_20261201195431.md`); también 163 de 163 desde un clon limpio |
-| Recorrido web | 57 de 57, sin errores de consola ni recursos externos (`tests/resultados/web_20261201195551.md`) |
-| Coherencia SQL, API, web y documentos | 20 de 20 (`tests/resultados/coherencia_20261201195948.md`) |
+| Hitos 0 a 9 | Terminados y registrados abajo, cada uno con su commit en la rama `main` (repositorio local) |
+| Nombre e interfaz | «Fiel» y la interfaz de formulario preimpreso, elegidos por el equipo (hito 9) |
+| Prueba de aceptación | 163 de 163 (`tests/resultados/aceptacion_20261201232150.md`). La repetición desde un clon limpio es del hito 8 (commit `30fd143`) y no se repitió después del rediseño |
+| Recorrido web | 57 de 57, sin errores de consola ni recursos externos (`tests/resultados/web_20261201231747.md`) |
+| Coherencia SQL, API, web y documentos | 20 de 20 (`tests/resultados/coherencia_20261201232617.md`) |
 | Subido a GitHub | **No**: falta la URL del repositorio |
 | Arranque | `docker compose up -d --build` y abrir `http://127.0.0.1:8000/`. En este computador el puerto 8000 está ocupado por el proyecto anterior: mientras tanto, `$env:APP_PORT = "8010"` |
 
@@ -23,7 +24,7 @@ Bitácora de trabajo por hitos. Cada hito anota **qué se ejecutó, qué resulta
 
 | # | Pregunta | Estado |
 |---|----------|--------|
-| 1 | Nombre del sistema (propuestas: Umbral, Rasero, Criba) | Sin respuesta |
+| 1 | Nombre del sistema (propuestas: Umbral, Rasero, Criba) | **Respondida el 2026-12-01:** el equipo pidió un nombre más creativo y eligió «Fiel» entre Fiel, Visto Bueno, Rasero y Pagaré |
 | 2 | Qué es «ACM system» (enlace o descripción) | Sin respuesta |
 | 3 | Enlace de la referencia de animación «MC Trading Edge» | Sin respuesta |
 | 4 | Nombres de los 5 integrantes y orden de exposición | Sin respuesta |
@@ -39,6 +40,46 @@ Bitácora de trabajo por hitos. Cada hito anota **qué se ejecutó, qué resulta
 | Integrantes | Equipos de 6 | 5 ponentes | Indicación del equipo en el encargo |
 | Duración | 15–20 min + 5 min de preguntas | Unos 10 minutos | Indicación del equipo en el encargo |
 | Fechas | Entrega y sustentación: 01/12/2026 | Pendiente de confirmar | El encargo pide preguntar la fecha y no suponerla |
+
+---
+
+## Hito 9 · Nombre «Fiel» e interfaz de formulario preimpreso (2026-12-01, 23:30)
+
+**Qué pidió el equipo.** Un nombre creativo y una interfaz «menos común». Se le presentaron cuatro nombres y tres direcciones visuales; eligió **Fiel** y **«Formulario sellado»**.
+
+**El nombre.** Tres sentidos de la palabra: el fiel de la balanza (la aguja que marca el punto exacto: en la web es la marca negra sobre la escala de puntaje), «copia fiel» (cada pantalla muestra lo que hay en la base y trae la consulta para comprobarlo) y fiel a las reglas (las mismas para todos). `app/marca.json` ahora guarda también el titular de la portada y la explicación del nombre; `app/src/main.py` los inserta en las páginas con marcadores (`{{TITULAR}}`, `{{PORQUE_1_TITULO}}`…), de modo que ninguna página HTML escribe el nombre a mano.
+
+**La interfaz.** Toda la web es un formulario preimpreso guardado en una carpeta de manila. Reemplaza al diseño del hito 5 (menú oscuro a la izquierda y tarjetas redondeadas).
+
+| Decisión | Cómo se ve | Qué significa |
+|----------|------------|---------------|
+| Tres tintas | Azul de imprenta, negro de máquina y tintas de sello | Lo impreso (líneas, casillas, rótulos, bandas) es el esquema; lo escrito son los datos; verde, ámbar y rojo solo significan riesgo |
+| Carpeta con pestañas | Las pantallas son pestañas de archivador sobre la hoja; al bajar, las pestañas se quedan arriba | Un rol solo ve sus pestañas. A menos de 1000 px se vuelven un índice que se abre con un botón |
+| Casillas | Cada dato va en un recuadro con su rótulo arriba; los formularios son casillas pegadas | El rótulo es el nombre de la columna |
+| Casilla con X | En la portada, en los filtros y en la columna «Aplica» de las reglas | «Marque con una X»: un valor verdadero |
+| Sellos | Estados como sellos chicos y la decisión como sello grande que cae al evaluar | El estado de la fila; el sello grande lo pone la base |
+| Desprendible «Copia fiel» | Recuadro de línea punteada al pie de cada pantalla | La consulta de `psql` que muestra lo mismo |
+| Tipografía | La misma Archivo, ahora estrecha y pesada en títulos, rótulos, pestañas y sellos | Es la voz de un formulario impreso |
+
+**Archivos.** `app/web/css/` (los cuatro archivos se reescribieron), `index.html`, `ingresar.html`, `plataforma.html`, `404.html`, `img/favicon.svg`, `js/plataforma/principal.js` (pestañas), `js/plataforma/ui.js` (bandas y «Copia fiel»), `js/plataforma/vistas/solicitudes.js` (casillas con X) y `js/ingresar.js`. No cambió ninguna ruta de la API, ningún objeto de la base ni la lógica de las pantallas. Los documentos usan la misma paleta (`docs/generadores/base.py`) y los títulos estrechos.
+
+| Comando | Resultado visto | Informe |
+|---------|-----------------|---------|
+| `node tests/web/recorrido.cjs` (primer intento) | `56/57`: falló «sin recursos que no cargan» porque el navegador canceló la carga del ícono de la pestaña al cambiar de página (`net::ERR_ABORTED`). El archivo existe y responde 200 | No se conservó |
+| `node tests/web/recorrido.cjs` (con el ajuste de abajo) | `Resumen: 57/57 comprobaciones correctas · 231 s`; 77 capturas nuevas | `tests/resultados/web_20261201231747.md` |
+| `python tests/acceptance.py` | `Resumen: 163/163 comprobaciones correctas · 93 s` | `tests/resultados/aceptacion_20261201232150.md` |
+| `docs/.venv/Scripts/python docs/generar.py` | 10 archivos generados; `informe.pdf: 5 páginas`; `presentacion.pptx: 13 diapositivas` | – |
+| `BASE=http://127.0.0.1:8010 docs/.venv/Scripts/python tests/coherencia.py` | `Resumen: 20/20 comprobaciones correctas` las dos veces que se corrió (antes y después de escribir este hito), con el nombre «Fiel» en los documentos principales | `tests/resultados/coherencia_20261201232617.md` |
+
+**Ajuste a la prueba web.** `tests/web/recorrido.cjs` ya no cuenta como problema una petición que el navegador cancela al navegar (`net::ERR_ABORTED`). Un archivo que falta se sigue detectando: responde 404 y deja un error en la consola, que la prueba vigila. También cambiaron tres rótulos de la prueba («menú» por «pestañas»).
+
+**Revisión a la vista.** Portada, ingreso, 404 y las pantallas de la plataforma a 1440, 1024 y 390 px, el cajón de formulario, el diálogo de confirmación, los avisos, el detalle de auditoría y el índice móvil; además la primera página del informe, el diagrama ER y cuatro diapositivas exportadas con PowerPoint.
+
+**No comprobado en este hito.** No se repitió la prueba desde un clon limpio (la última es del hito 8). No se hizo una auditoría formal de accesibilidad. `scripts/abrir_todo.ps1` sigue probado solo con `-Simular`. El archivo `docs/DICCIONARIO_DE_DATOS.md` dice «Filas al generar: 1» en la tabla `sesion` porque había una sesión abierta al generar.
+
+**Bloqueo.** El mismo: sin URL del repositorio no se puede subir nada.
+
+**Siguiente paso.** Que el equipo entregue la URL del repositorio, los nombres de los ponentes y las lecciones aprendidas.
 
 ---
 

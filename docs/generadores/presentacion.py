@@ -87,7 +87,7 @@ class Lamina:
 
     def caja(self, x, y, an, al, relleno=None, borde=None):
         f = self.s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(y), Inches(an), Inches(al))
-        f.adjustments[0] = 0.06
+        f.adjustments[0] = 0.012
         f.fill.solid()
         f.fill.fore_color.rgb = relleno or HOJA
         if borde:
@@ -120,11 +120,11 @@ def generar():
     # 1 ---------------------------------------------------------------- Portada
     L = Lamina(prs, oscura=True)
     L.texto(0.9, 1.9, 11.5, 1.6, base.NOMBRE, 88, negrita=True)
-    L.texto(0.9, 3.55, 11.5, 0.8, base.MARCA["lema"], 26, color=_rgb("#c9d9d2"))
-    L.linea(0.9, 4.6, 11.5, color=_rgb("#5f7f76"))
+    L.texto(0.9, 3.55, 11.5, 0.8, base.MARCA["lema"], 26, color=_rgb("#d9dcf6"))
+    L.linea(0.9, 4.6, 11.5, color=_rgb("#8087d8"))
     L.texto(0.9, 4.8, 11.5, 0.4, f"Proyecto Final de {base.CURSO}", 16)
-    L.texto(0.9, 5.2, 11.5, 0.4, base.UNIVERSIDAD, 16, color=_rgb("#c9d9d2"))
-    L.texto(0.9, 5.85, 11.5, 1.0, ["Integrantes: " + ", ".join(base.PONENTES)], 13, color=_rgb("#c9d9d2"))
+    L.texto(0.9, 5.2, 11.5, 0.4, base.UNIVERSIDAD, 16, color=_rgb("#d9dcf6"))
+    L.texto(0.9, 5.85, 11.5, 1.0, ["Integrantes: " + ", ".join(base.PONENTES)], 13, color=_rgb("#d9dcf6"))
     L.notas("Saludo y presentación del equipo. Decir el nombre del sistema y en una frase qué es: un sistema de gestión de riesgo crediticio "
             "cuya lógica vive en la base de datos.")
 
