@@ -25,6 +25,12 @@ from .config import BD, COOKIE_SESION
 
 registro = logging.getLogger("uvicorn.error")
 
+
+class JSONUtf8(JSONResponse):
+    """JSON que declara su codificación. Sin «charset=utf-8», Windows PowerShell 5.1 muestra mal las tildes."""
+
+    media_type = "application/json; charset=utf-8"
+
 # Grupo de conexiones reutilizables hacia el contenedor db (se abre al arrancar la app).
 pool = ConnectionPool(
     conninfo=make_conninfo(**BD, application_name="creditos-api"),
@@ -97,7 +103,7 @@ _UNICOS = {
 }
 
 
-def respuesta_de_error_bd(error: psycopg.Error) -> JSONResponse:
+def respuesta_de_error_bd(error: psycopg.Error) -> JSONUtf8:
     """Convierte un error de la base en una respuesta JSON: {detail, sqlstate, restriccion}."""
     sqlstate = error.sqlstate or ""
     diag = error.diag
@@ -132,5 +138,5 @@ def respuesta_de_error_bd(error: psycopg.Error) -> JSONResponse:
         registro.error("Error de base de datos no previsto [%s]: %s", sqlstate, primario)
         codigo, detalle = 500, "Error interno de la base de datos."
 
-    return JSONResponse(status_code=codigo,
-                        content={"detail": detalle, "sqlstate": sqlstate, "restriccion": restriccion})
+    return JSONUtf8(status_code=codigo,
+                    content={"detail": detalle, "sqlstate": sqlstate, "restriccion": restriccion})

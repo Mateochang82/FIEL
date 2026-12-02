@@ -31,6 +31,33 @@ Bitácora de trabajo por hitos. Cada hito anota **qué se ejecutó, qué resulta
 
 ---
 
+## Hito 6 · Scripts de demostración (2026-12-01, 19:30)
+
+**Qué se hizo.** Se escribieron los scripts de `scripts/` y se probaron contra el entorno de desarrollo (puerto 8010).
+
+| Script | Qué hace | Cómo se probó | Resultado |
+|--------|----------|---------------|-----------|
+| `scripts/objetos.sql` | Inventario completo de la base en 18 bloques, cada uno con su comando de psql (`\dn`, `\dx`, `\dt`, `\dv`, `\df`, `pg_trigger`, `\di`, `\ds`, `\du`, `\d`, `\dp`) | `docker compose exec -T db psql -U creditos_owner -d creditos -f /scripts/objetos.sql` | Código de salida 0, 438 líneas, ningún error. Conteo: 17 tablas, 13 vistas, 21 funciones, 5 procedimientos, 8 funciones de trigger, 22 triggers, 43 índices, 12 secuencias |
+| `scripts/demo_crud.ps1` | «Agregar → ver en la base → eliminar → ver en la base» para cliente, regla y usuario; borrado impedido por clave foránea; 401, 403 y cierre de sesión | `powershell -File .\scripts\demo_crud.ps1 -Base http://127.0.0.1:8010` | Todos los pasos respondieron lo esperado (201, 200, 409 con `sqlstate=23503`, 403, 401); las tildes salen bien; al terminar quedan 0 sesiones abiertas |
+| `scripts/demo_crud.sh` | Lo mismo con `curl`, para Git Bash | `BASE=http://127.0.0.1:8010 bash scripts/demo_crud.sh` | Igual resultado |
+| `scripts/abrir_todo.ps1` | Abre Docker Desktop, levanta contenedores, comprueba `/health` y abre navegador, GitHub, documentos, VS Code y Windows Terminal (una pestaña ya dentro de psql) | `powershell -File .\scripts\abrir_todo.ps1 -Puerto 8010 -Simular` | **Probado solo en modo simulado**: detecta Docker, comprueba `/health` (200) y lista lo que abriría. La apertura real de ventanas **no se ejecutó** para no abrir programas en el computador sin avisar: el equipo debe correrlo una vez sin `-Simular` |
+
+**Cambios de apoyo.**
+
+- La carpeta `scripts/` se monta en el contenedor `db` (`./scripts:/scripts:ro`) para poder ejecutar `psql -f /scripts/objetos.sql`.
+- Las respuestas JSON de la API ahora declaran `charset=utf-8`: sin eso, Windows PowerShell 5.1 muestra mal las tildes.
+- Los `.ps1` se guardan en UTF-8 **con BOM**: sin BOM, PowerShell 5.1 los lee como ANSI y daña las tildes de los mensajes.
+
+**Problemas encontrados y resueltos.**
+
+1. En Git Bash, `curl` recibía el cuerpo JSON en otra codificación cuando tenía tildes (la API respondía 400). El script ahora envía el cuerpo por la entrada estándar (`--data-binary @-`).
+2. En Git Bash, una ruta como `/scripts/objetos.sql` se convierte a ruta de Windows: hay que anteponer `MSYS_NO_PATHCONV=1` (en PowerShell no pasa).
+3. En `psql`, `\echo` con una barra invertida necesita comillas simples y `\\`.
+
+**Bloqueos.** Ninguno. **Siguiente paso.** Hito 7: documentación (guía de estudio, chuleta, diagramas, informe, presentación, manual y guion).
+
+---
+
 ## Hitos 4 y 5 · Página web y recorrido con Playwright: 57 de 57 (2026-12-01, 19:20)
 
 **Qué se hizo.** Se construyó la web completa en `app/web/` (HTML, CSS y JavaScript con módulos, sin framework y sin CDN) y el recorrido automático `tests/web/recorrido.cjs`.

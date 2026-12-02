@@ -20,13 +20,13 @@ from contextlib import asynccontextmanager
 import psycopg
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
+from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from psycopg_pool import PoolTimeout
 from starlette.exceptions import HTTPException as HTTPExceptionBase
 
 from .config import COOKIE_SESION, MARCA, WEB
-from .db import pool, respuesta_de_error_bd, transaccion
+from .db import JSONUtf8, pool, respuesta_de_error_bd, transaccion
 from .rutas import administracion, catalogos, clientes, creditos, sesion, solicitudes
 
 
@@ -49,6 +49,7 @@ app = FastAPI(
         "con un rol insuficiente, **403**. Esa decisión la toma la base de datos "
         "(`seguridad.fn_usuario_de_sesion`), no la API."
     ),
+    default_response_class=JSONUtf8,      # todas las respuestas JSON declaran charset=utf-8
     docs_url=None,                        # /docs se sirve con archivos locales (más abajo), no desde un CDN
     redoc_url=None,
     lifespan=ciclo_de_vida,
@@ -84,7 +85,7 @@ async def error_de_base(_: Request, error: psycopg.Error):
 
 @app.exception_handler(PoolTimeout)
 async def base_no_disponible(_: Request, __: PoolTimeout):
-    return JSONResponse(status_code=503, content={"detail": "La base de datos no responde."})
+    return JSONUtf8(status_code=503, content={"detail": "La base de datos no responde."})
 
 
 @app.exception_handler(RequestValidationError)
@@ -111,16 +112,17 @@ async def datos_invalidos(_: Request, error: RequestValidationError):
             mensajes.append("el cuerpo no es JSON válido")
         else:
             mensajes.append(f"«{campo}» tiene un valor inválido")
-    return JSONResponse(status_code=422, content={"detail": "Datos inválidos: " + "; ".join(mensajes) + "."})
+    return JSONUtf8(status_code=422, content={"detail": "Datos inválidos: " + "; ".join(mensajes) + "."})
 
 
 @app.exception_handler(HTTPExceptionBase)
 async def error_http(peticion: Request, error: HTTPExceptionBase):
-    detalle = {"Not Found": "La ruta no existe.", "Method Not Allowed": "Método no permitido en esta ruta."}.get(
+    detalle = {"Not Found": "La ruta no existe.", "Method Not Allowed": "Método no permitido en esta ruta.",
+               "There was an error parsing the body": "El cuerpo de la petición no es JSON válido en UTF-8."}.get(
         error.detail, error.detail)
     if error.status_code == 404 and not peticion.url.path.startswith("/api"):
         return HTMLResponse(_pagina("404.html"), status_code=404)
-    return JSONResponse(status_code=error.status_code, content={"detail": detalle})
+    return JSONUtf8(status_code=error.status_code, content={"detail": detalle})
 
 
 # ---------------------------------------------------------------------------------------

@@ -34,6 +34,7 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data                # volumen persistente: aquí viven los datos
       - ./sql:/docker-entrypoint-initdb.d:ro           # scripts de inicialización (solo en el primer arranque)
+      - ./scripts:/scripts:ro                          # para ejecutar scripts/objetos.sql con: psql -f /scripts/objetos.sql
     networks: [backend]
     # Sin «ports»: la base no se publica hacia el computador.
     healthcheck:

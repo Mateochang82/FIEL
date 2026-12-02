@@ -89,7 +89,7 @@ export async function sistema(ctx) {
         "SELECT tipo, count(*) FROM vw_objetos_esquema GROUP BY tipo, orden ORDER BY orden;",
         `\\d ${tablaElegida}`,
         "SELECT * FROM vw_filas_por_tabla;",
-      ], "El inventario completo también se imprime con: docker compose exec -T db psql -U creditos_owner -d creditos < scripts/objetos.sql")),
+      ], "El inventario completo se imprime con: docker compose exec db psql -U creditos_owner -d creditos -f /scripts/objetos.sql")),
     ],
   };
 }
