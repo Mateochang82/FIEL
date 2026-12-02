@@ -31,6 +31,49 @@ Bitácora de trabajo por hitos. Cada hito anota **qué se ejecutó, qué resulta
 
 ---
 
+## Hitos 4 y 5 · Página web y recorrido con Playwright: 57 de 57 (2026-12-01, 19:20)
+
+**Qué se hizo.** Se construyó la web completa en `app/web/` (HTML, CSS y JavaScript con módulos, sin framework y sin CDN) y el recorrido automático `tests/web/recorrido.cjs`.
+
+| Parte | Archivos | Qué es |
+|-------|----------|--------|
+| Portada (pública) | `index.html`, `css/portada.css`, `js/portada.js` | Evaluador de ejemplo interactivo, recorrido de la solicitud ligado al scroll, cifras del esquema leídas en vivo, roles y diagrama de contenedores |
+| Ingreso | `ingresar.html`, `css/ingresar.css`, `js/ingresar.js` | Formulario de inicio de sesión |
+| Plataforma (con sesión) | `plataforma.html`, `css/plataforma.css`, `js/plataforma/` | 10 pantallas: tablero, solicitudes, clientes, cartera, alertas, reglas, productos y sectores, usuarios, auditoría y sistema |
+| Compartido | `css/base.css`, `js/nucleo/util.js`, `js/nucleo/guilloche.js`, `img/iconos.svg`, `fonts/` | Colores, tipografía, rosetón animado, íconos y la fuente Archivo (licencia OFL) dentro del proyecto |
+
+**Decisiones de diseño.** El color solo significa riesgo (verde, ámbar y rojo) sobre tinta verde botella y papel frío. Una sola familia tipográfica (Archivo variable): ancha en titulares, normal para leer, estrecha en tablas. La pieza central es un rosetón de líneas finas, como el grabado de seguridad de un billete, que cambia de color y se agita con el puntaje. No se usó nada de la paleta, la fuente ni el diseño del proyecto anterior. Falta el enlace de la referencia de animación «MC Trading Edge» (pendiente 3): el movimiento se diseñó sin ella.
+
+**Comando ejecutado.** `NODE_PATH="D:/Mateo/YOUR iDEa/node_modules" node tests/web/recorrido.cjs`
+
+**Resultado visto.** `Resumen: 57/57 comprobaciones correctas · 199 s`. Informe en `tests/resultados/web_20261202001458.md` (el nombre quedó con hora UTC; ya se corrigió para las siguientes ejecuciones). 77 capturas en `docs/capturas/`.
+
+| Bloque | Qué comprueba | Resultado |
+|--------|---------------|-----------|
+| 1. Páginas públicas | portada e ingreso a 1440, 1024 y 390 px; fuente local; evaluador interactivo; cifras del esquema desde la base; scroll; movimiento reducido; teclado | 18/18 |
+| 2. Ingreso | `/plataforma` sin sesión → `/ingresar`; clave equivocada; cookie HttpOnly y SameSite=Strict; el JavaScript no puede leer el token; cierre de sesión | 5/5 |
+| 3. Roles | cada rol ve exactamente su menú; rutas bloqueadas («Sin acceso»); botones que solo ve quien puede usarlos | 12/12 |
+| 4. Flujo por la interfaz | crear cliente, radicar, evaluar (la pantalla coincide con la base), decidir, desembolsar, pagar, pago rechazado con rollback, corte de mora, cerrar alerta | 11/11 |
+| 5. Agregar → ver → eliminar → ver | cliente, regla y usuario desde la web, comprobando cada paso con psql; y el caso en que la base impide eliminar (clave foránea) | 5/5 |
+| 6. Todas las pantallas | 14 pantallas a los tres anchos sin desborde horizontal; menú móvil; `/docs` con 51 operaciones | 5/5 |
+| 7. Consola | sin errores de consola ni de página, sin violaciones de CSP y sin ningún recurso externo | 1/1 |
+
+Después de los ajustes se repitió también la prueba de aceptación: `163/163 · 85 s` (`tests/resultados/aceptacion_20261201191331.md`).
+
+**Correcciones durante el hito (encontradas por el recorrido y las capturas).**
+
+1. Los campos de dinero tenían `min=1` y `step=1000`: el navegador rechazaba valores como 20.000.000. Ahora aceptan cualquier valor.
+2. La aguja de la escala de puntaje se salía de la página con puntajes altos (desborde horizontal de 696 px). Ahora se mueve con `left` dentro de la escala.
+3. `hidden` no ocultaba elementos con `display` propio (enlace «volver», sello). Se agregó `[hidden] { display: none !important }`.
+4. Las barras de «Mora por rango» no se veían (eran elementos en línea). Ahora son bloques.
+5. La versión de Playwright pedía una revisión de Chromium que no está instalada: el script busca el Chromium que sí existe (`ms-playwright\chromium-1254`) o usa la variable `CHROME`.
+6. Se agregó la función `fn_pesos` para que los mensajes de la base muestren el dinero legible (`$ 999.000.000`): ahora son **21 funciones (14 de negocio y 7 de seguridad)**.
+7. **PowerShell 5.1 daña los archivos UTF-8 sin BOM** al reescribirlos con `Get-Content`/`Set-Content` (le pasó a este archivo y se reparó). Los archivos del proyecto se editan con el editor o con Python, no con esos comandos.
+
+**Bloqueos.** Ninguno. **Siguiente paso.** Hito 6: scripts de demo (`demo_crud`, `abrir_todo`, `objetos.sql`).
+
+---
+
 ## Hito 3 · Prueba de aceptación aislada: 163 de 163 (2026-12-01, 18:36)
 
 **Qué se hizo.** Se escribió `tests/acceptance.py` (solo biblioteca estándar de Python). Levanta un proyecto Compose aislado (`creditos_prueba`, puerto 8099, volumen nuevo), prueba por HTTP y por SQL, y al terminar lo elimina. No toca el proyecto `creditos` de la demo.

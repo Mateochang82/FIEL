@@ -1,5 +1,234 @@
 <!doctype html>
 <html lang="es">
-<head><meta charset="utf-8"><title>{{NOMBRE}}</title><link rel="icon" href="/img/favicon.svg"></head>
-<body><p>{{NOMBRE}} · página provisional (index). La web definitiva llega en el hito 4.</p></body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{NOMBRE}} · Gestión de riesgo crediticio</title>
+  <meta name="description" content="{{DESCRIPCION}}">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/archivo-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/portada.css">
+</head>
+<body class="pagina-portada">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="barra" id="barra">
+    <a class="marca" href="/" aria-label="{{NOMBRE}}, inicio">
+      <svg class="marca__signo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21h26"/><path d="M8 21V12m8 9V7m8 14v-5"/></svg>
+      <span class="marca__nombre">{{NOMBRE}}</span>
+    </a>
+    <nav class="barra__enlaces" aria-label="Secciones">
+      <a href="#recorrido">Cómo decide</a>
+      <a href="#base">La base de datos</a>
+      <a href="#roles">Quién puede qué</a>
+      <a href="#contenedores">Dónde corre</a>
+    </nav>
+    <a class="boton boton--chico" href="/ingresar">Ingresar</a>
+  </header>
+
+  <main id="contenido">
+    <!-- ============================ Portada: evaluador en vivo ============================ -->
+    <section class="portada" aria-labelledby="titulo">
+      <div class="portada__texto">
+        <h1 class="titular" id="titulo">Cada solicitud de crédito cruza un umbral.</h1>
+        <p class="portada__bajada">
+          {{NOMBRE}} la evalúa con reglas que viven en la base de datos: calcula su puntaje de riesgo,
+          decide y deja escrito por qué.
+        </p>
+        <div class="portada__acciones">
+          <a class="boton" href="/ingresar">Ingresar a la plataforma</a>
+          <a class="boton boton--linea" href="/docs">Ver la API</a>
+        </div>
+      </div>
+
+      <div class="evaluador" id="evaluador">
+        <div class="evaluador__cabeza">
+          <div class="evaluador__dial">
+            <canvas id="roseton" aria-hidden="true"></canvas>
+            <p class="evaluador__puntaje">
+              <span class="cifra titular" id="puntaje">0</span>
+              <span>puntos de riesgo</span>
+            </p>
+          </div>
+          <div class="evaluador__veredicto" aria-live="polite">
+            <span class="sello" id="sello" data-tono="bajo">Aprobada</span>
+            <p id="veredicto">Riesgo bajo: se aprueba sin intervención.</p>
+          </div>
+        </div>
+
+        <fieldset class="evaluador__reglas">
+          <legend>Una solicitud de ejemplo. Marca lo que sea cierto y mira cómo cambia la decisión.</legend>
+          <label class="casilla"><input type="checkbox" data-regla="R01" data-puntos="20" checked><span>La cuota supera el 30 % del ingreso</span><b class="cifra">+20</b></label>
+          <label class="casilla"><input type="checkbox" data-regla="R04" data-puntos="15"><span>La capacidad de pago cubre la cuota con poco margen</span><b class="cifra">+15</b></label>
+          <label class="casilla"><input type="checkbox" data-regla="R06" data-puntos="15" data-excluye="R07" checked><span>Menos de un año de actividad</span><b class="cifra">+15</b></label>
+          <label class="casilla"><input type="checkbox" data-regla="R07" data-puntos="-10" data-excluye="R06"><span>Cinco años o más de actividad</span><b class="cifra">−10</b></label>
+          <label class="casilla"><input type="checkbox" data-regla="R08" data-puntos="15"><span>Sector económico de riesgo alto</span><b class="cifra">+15</b></label>
+          <label class="casilla"><input type="checkbox" data-regla="R09" data-puntos="20"><span>Tiene cuotas en mora</span><b class="cifra">+20</b></label>
+          <label class="casilla"><input type="checkbox" data-regla="R10" data-puntos="30" data-requiere="R09"><span>La mora pasa de 30 días</span><b class="cifra">+30</b></label>
+        </fieldset>
+
+        <div class="regla" id="regla">
+          <div class="regla__marca"></div>
+          <div class="regla__pista"><span></span><span></span><span></span></div>
+          <div class="regla__zonas">
+            <div><b>Bajo, de 0 a 29</b>Se aprueba sola</div>
+            <div><b>Medio, de 30 a 59</b>La decide una persona</div>
+            <div><b>Alto, desde 60</b>Se rechaza sola</div>
+          </div>
+        </div>
+
+        <p class="evaluador__nota">
+          Demostración con siete de las reglas iniciales del sistema. En la plataforma este cálculo no lo hace
+          la página: lo hace la función <code>fn_puntaje_riesgo</code> dentro de PostgreSQL.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================ Recorrido de una solicitud ============================ -->
+    <section class="seccion recorrido" id="recorrido" aria-labelledby="t-recorrido">
+      <div class="seccion__cabeza">
+        <h2 class="titular" id="t-recorrido">El recorrido de una solicitud</h2>
+        <p>Seis pasos. En cada uno actúa un objeto de la base de datos, y cada paso es todo o nada.</p>
+      </div>
+      <div class="recorrido__riel" aria-hidden="true"><span id="riel"></span></div>
+      <ol class="recorrido__pasos" id="pasos">
+        <li>
+          <span class="recorrido__numero cifra">1</span>
+          <h3>Radicar</h3>
+          <p>El analista registra la solicitud. La base revisa que el monto y el plazo quepan en el producto y que el cliente esté activo.</p>
+          <code>trg_solicitud_validar</code>
+        </li>
+        <li>
+          <span class="recorrido__numero cifra">2</span>
+          <h3>Evaluar</h3>
+          <p>Cada regla activa se compara con los datos del cliente y suma sus puntos. El total es el puntaje de riesgo.</p>
+          <code>sp_evaluar_solicitud</code>
+        </li>
+        <li>
+          <span class="recorrido__numero cifra">3</span>
+          <h3>Decidir</h3>
+          <p>Riesgo bajo se aprueba y alto se rechaza. El riesgo medio lo decide un aprobador, que no puede ser quien radicó.</p>
+          <code>sp_decidir_solicitud</code>
+        </li>
+        <li>
+          <span class="recorrido__numero cifra">4</span>
+          <h3>Desembolsar</h3>
+          <p>Se crea el crédito con todo su plan de cuotas. Si dos personas lo intentan a la vez, solo una lo logra.</p>
+          <code>sp_desembolsar_credito</code>
+        </li>
+        <li>
+          <span class="recorrido__numero cifra">5</span>
+          <h3>Cobrar</h3>
+          <p>Cada pago se reparte entre las cuotas más antiguas. Un pago mayor que la deuda no deja nada a medias.</p>
+          <code>sp_registrar_pago</code>
+        </li>
+        <li>
+          <span class="recorrido__numero cifra">6</span>
+          <h3>Vigilar</h3>
+          <p>El corte de mora marca las cuotas vencidas y la base levanta sola la alerta. Al pagar, la alerta se cierra.</p>
+          <code>trg_cuota_mora</code>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============================ La base de datos, en cifras reales ============================ -->
+    <section class="seccion base sobre-tinta" id="base" aria-labelledby="t-base">
+      <div class="seccion__cabeza">
+        <h2 class="titular" id="t-base">La lógica vive en la base de datos, no en la aplicación.</h2>
+        <p>
+          La aplicación no decide nada: pregunta. Estas cifras no están escritas en la página;
+          se leen ahora mismo del catálogo de PostgreSQL.
+        </p>
+      </div>
+      <dl class="base__cifras" id="cifras">
+        <div><dt>tablas en tercera forma normal</dt><dd class="cifra titular" data-objeto="tabla">–</dd></div>
+        <div><dt>funciones</dt><dd class="cifra titular" data-objeto="funcion">–</dd></div>
+        <div><dt>procedimientos con transacción</dt><dd class="cifra titular" data-objeto="procedimiento">–</dd></div>
+        <div><dt>vistas</dt><dd class="cifra titular" data-objeto="vista">–</dd></div>
+        <div><dt>triggers</dt><dd class="cifra titular" data-objeto="trigger">–</dd></div>
+      </dl>
+      <ul class="base__garantias">
+        <li><b>Nada se decide dos veces.</b> Un bloqueo de fila impide evaluar o desembolsar dos veces la misma solicitud.</li>
+        <li><b>Todo deja rastro.</b> Cada cambio guarda el antes, el después, quién y cuándo. Ni el dueño de la base puede borrar esa bitácora.</li>
+        <li><b>Una evaluación cerrada no se toca.</b> Las reglas pueden cambiar mañana; lo que se decidió hoy queda como fue.</li>
+      </ul>
+    </section>
+
+    <!-- ============================ Roles ============================ -->
+    <section class="seccion roles" id="roles" aria-labelledby="t-roles">
+      <div class="seccion__cabeza">
+        <h2 class="titular" id="t-roles">Tres niveles de acceso</h2>
+        <p>Cada nivel incluye al anterior. Quién puede entrar y qué puede hacer lo responde la base en cada petición.</p>
+      </div>
+      <ol class="roles__escalera">
+        <li>
+          <span class="roles__nivel cifra">Nivel 1</span>
+          <h3>Analista</h3>
+          <p>Registra clientes y solicitudes, ejecuta la evaluación de riesgo y registra pagos.</p>
+        </li>
+        <li>
+          <span class="roles__nivel cifra">Nivel 2</span>
+          <h3>Aprobador</h3>
+          <p>Decide las solicitudes en revisión, desembolsa, hace el corte de mora, cierra alertas y elimina clientes.</p>
+        </li>
+        <li>
+          <span class="roles__nivel cifra">Nivel 3</span>
+          <h3>Administrador</h3>
+          <p>Administra usuarios, productos, reglas y parámetros, y consulta la bitácora de auditoría.</p>
+        </li>
+      </ol>
+      <ul class="roles__seguridad">
+        <li>Las claves se guardan cifradas con bcrypt. Nadie las puede leer, ni la propia aplicación.</li>
+        <li>La sesión es un código aleatorio que vence a las 8 horas. La base guarda solo su huella SHA-256.</li>
+        <li>Cinco claves erradas seguidas bloquean la cuenta.</li>
+      </ul>
+    </section>
+
+    <!-- ============================ Contenedores ============================ -->
+    <section class="seccion contenedores" id="contenedores" aria-labelledby="t-contenedores">
+      <div class="seccion__cabeza">
+        <h2 class="titular" id="t-contenedores">Dos contenedores y un volumen</h2>
+        <p>Todo corre en este computador con Docker, sin internet.</p>
+      </div>
+      <div class="diagrama" role="img" aria-label="El navegador habla con el contenedor app por el puerto 8000. El contenedor app habla con el contenedor db por la red interna de Docker. El contenedor db guarda los datos en un volumen. El puerto de la base de datos no está publicado.">
+        <div class="diagrama__caja diagrama__caja--fuera">
+          <h3>Navegador</h3>
+          <p>Lo único que ve es el puerto 8000.</p>
+        </div>
+        <div class="diagrama__flecha" aria-hidden="true"><span>HTTP</span></div>
+        <div class="diagrama__red">
+          <span class="diagrama__rotulo">Red interna de Docker</span>
+          <div class="diagrama__caja">
+            <h3>app</h3>
+            <p>Python y FastAPI. Sirve la API y esta página.</p>
+          </div>
+          <div class="diagrama__flecha" aria-hidden="true"><span>SQL</span></div>
+          <div class="diagrama__caja diagrama__caja--tinta">
+            <h3>db</h3>
+            <p>PostgreSQL 16. Datos, reglas y auditoría. Su puerto no se publica.</p>
+            <span class="diagrama__volumen">Volumen <code>pgdata</code>: los datos sobreviven aunque se recreen los contenedores.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div>
+      <p class="pie__marca titular">{{NOMBRE}}</p>
+      <p>{{LEMA}}</p>
+    </div>
+    <div>
+      <p>Proyecto final de Bases de Datos, curso 2424.</p>
+      <p>Universidad del Norte, Departamento de Ingeniería de Sistemas.</p>
+    </div>
+    <nav aria-label="Accesos">
+      <a href="/ingresar">Ingresar a la plataforma</a>
+      <a href="/docs">Documentación de la API</a>
+    </nav>
+  </footer>
+
+  <script type="module" src="/js/portada.js"></script>
+</body>
 </html>

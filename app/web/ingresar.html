@@ -1,5 +1,50 @@
 <!doctype html>
 <html lang="es">
-<head><meta charset="utf-8"><title>{{NOMBRE}}</title><link rel="icon" href="/img/favicon.svg"></head>
-<body><p>{{NOMBRE}} · página provisional (ingresar). La web definitiva llega en el hito 4.</p></body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ingresar · {{NOMBRE}}</title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/archivo-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/ingresar.css">
+</head>
+<body class="pagina-ingreso">
+  <aside class="ingreso__lado sobre-tinta">
+    <a class="marca" href="/" aria-label="{{NOMBRE}}, volver a la portada">
+      <svg class="marca__signo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21h26"/><path d="M8 21V12m8 9V7m8 14v-5"/></svg>
+      <span class="marca__nombre">{{NOMBRE}}</span>
+    </a>
+    <canvas class="ingreso__roseton" id="roseton" aria-hidden="true"></canvas>
+    <p class="ingreso__lema titular">{{LEMA}}</p>
+  </aside>
+
+  <main class="ingreso__panel">
+    <form class="ingreso__formulario" id="formulario" novalidate>
+      <h1 class="titular">Ingresar</h1>
+      <p class="apoyo">La plataforma solo se abre con una sesión válida.</p>
+
+      <div class="campo">
+        <label for="usuario">Usuario</label>
+        <input id="usuario" name="usuario" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus>
+      </div>
+      <div class="campo">
+        <label for="clave">Clave</label>
+        <input id="clave" name="clave" type="password" autocomplete="current-password" required>
+      </div>
+
+      <p class="ingreso__error" id="error" role="alert" hidden></p>
+
+      <button class="boton boton--ancho" type="submit" id="entrar">Ingresar</button>
+
+      <p class="ingreso__nota">
+        Los usuarios de demostración y sus claves están en el archivo <code>sql/usuarios_demo.csv</code> del repositorio.
+        La clave se compara dentro de la base de datos contra su hash bcrypt.
+      </p>
+      <a class="ingreso__volver" href="/">Volver a la portada</a>
+    </form>
+  </main>
+
+  <script type="module" src="/js/ingresar.js"></script>
+</body>
 </html>

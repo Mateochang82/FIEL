@@ -142,7 +142,7 @@ BEGIN
         INSERT INTO alerta (tipo, id_cliente, mensaje)
         VALUES ('SOBREENDEUDAMIENTO', v_cliente,
                 format('Con el crédito %s el cliente compromete el %s %% de sus ingresos en cuotas (tope: %s %%).',
-                       NEW.id_credito, v_pct, v_tope))
+                       NEW.id_credito, replace(round(v_pct, 1)::TEXT, '.', ','), round(v_tope)))
         ON CONFLICT DO NOTHING;
     END IF;
     RETURN NULL;
@@ -174,7 +174,8 @@ BEGIN
         INSERT INTO alerta (tipo, id_cliente, mensaje)
         VALUES ('CAMBIO_SOSPECHOSO', NEW.id_cliente,
                 format('Con una solicitud en trámite, los ingresos pasaron de %s a %s y los gastos de %s a %s (variación permitida: %s %%).',
-                       OLD.ingresos_mensuales, NEW.ingresos_mensuales, OLD.gastos_mensuales, NEW.gastos_mensuales, v_limite))
+                       fn_pesos(OLD.ingresos_mensuales), fn_pesos(NEW.ingresos_mensuales),
+                       fn_pesos(OLD.gastos_mensuales), fn_pesos(NEW.gastos_mensuales), round(v_limite)))
         ON CONFLICT DO NOTHING;
     END IF;
 
@@ -182,7 +183,8 @@ BEGIN
     IF v_pct > v_tope THEN
         INSERT INTO alerta (tipo, id_cliente, mensaje)
         VALUES ('SOBREENDEUDAMIENTO', NEW.id_cliente,
-                format('Con los ingresos actualizados el cliente compromete el %s %% en cuotas (tope: %s %%).', v_pct, v_tope))
+                format('Con los ingresos actualizados el cliente compromete el %s %% en cuotas (tope: %s %%).',
+                       replace(round(v_pct, 1)::TEXT, '.', ','), round(v_tope)))
         ON CONFLICT DO NOTHING;
     END IF;
     RETURN NULL;
@@ -264,7 +266,7 @@ BEGIN
     END IF;
     IF NEW.monto_solicitado < p.monto_min OR NEW.monto_solicitado > p.monto_max THEN
         RAISE EXCEPTION 'El monto % está fuera de los límites del producto «%» (de % a %).',
-              NEW.monto_solicitado, p.nombre, p.monto_min, p.monto_max USING ERRCODE = 'RC422';
+              fn_pesos(NEW.monto_solicitado), p.nombre, fn_pesos(p.monto_min), fn_pesos(p.monto_max) USING ERRCODE = 'RC422';
     END IF;
     IF NEW.plazo_meses > p.plazo_max_meses THEN
         RAISE EXCEPTION 'El plazo de % meses supera el máximo del producto «%» (% meses).',

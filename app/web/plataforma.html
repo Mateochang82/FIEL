@@ -1,5 +1,44 @@
 <!doctype html>
 <html lang="es">
-<head><meta charset="utf-8"><title>{{NOMBRE}}</title><link rel="icon" href="/img/favicon.svg"></head>
-<body><p>{{NOMBRE}} · página provisional (plataforma). La web definitiva llega en el hito 4.</p></body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plataforma · {{NOMBRE}}</title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/archivo-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/plataforma.css">
+</head>
+<!-- El servidor solo entrega esta página si la cookie de sesión es válida (ver app/src/main.py). -->
+<body class="pagina-plataforma" data-marca="{{NOMBRE}}">
+  <div class="progreso" id="progreso" aria-hidden="true"></div>
+
+  <aside class="lateral sobre-tinta" id="lateral" aria-label="Navegación">
+    <a class="marca" href="#/tablero" aria-label="{{NOMBRE}}, tablero">
+      <svg class="marca__signo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21h26"/><path d="M8 21V12m8 9V7m8 14v-5"/></svg>
+      <span class="marca__nombre">{{NOMBRE}}</span>
+    </a>
+    <nav class="lateral__menu" id="menu"></nav>
+    <div class="lateral__usuario" id="usuario"></div>
+  </aside>
+
+  <div class="cuerpo">
+    <header class="cabecera">
+      <button class="boton-icono cabecera__menu" id="abrir-menu" type="button" aria-label="Abrir el menú" aria-controls="lateral" aria-expanded="false">
+        <svg class="icono" aria-hidden="true"><use href="/img/iconos.svg#menu"></use></svg>
+      </button>
+      <div class="cabecera__titulo">
+        <a class="cabecera__volver" id="volver" hidden></a>
+        <h1 class="titular" id="titulo">Tablero</h1>
+      </div>
+      <div class="cabecera__acciones" id="acciones"></div>
+    </header>
+    <main class="vista" id="vista" tabindex="-1"></main>
+  </div>
+
+  <div class="velo-menu" id="velo-menu" hidden></div>
+  <div class="avisos" id="avisos" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/js/plataforma/principal.js"></script>
+</body>
 </html>

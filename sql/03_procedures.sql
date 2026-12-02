@@ -273,7 +273,7 @@ BEGIN
     --    el error deshace TODO lo anterior (el pago, los repartos y las cuotas marcadas).
     IF v_restante > 0 THEN
         RAISE EXCEPTION 'El pago de % es mayor que todo lo que falta por pagar del crédito % (sobran %). No se registró nada.',
-              p_valor, p_id_credito, v_restante USING ERRCODE = 'RC422';
+              fn_pesos(p_valor), p_id_credito, fn_pesos(v_restante) USING ERRCODE = 'RC422';
     END IF;
 
     -- 5. Si ya no quedan cuotas por pagar, el crédito queda PAGADO.

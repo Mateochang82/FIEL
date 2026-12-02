@@ -1,1 +1,261 @@
-/* estilos: hito 4 */
+/* =====================================================================================
+   base.css · Lo que comparten la portada, el ingreso y la plataforma
+   - Colores, tipografía, espacios y movimiento (variables)
+   - Botones, campos de formulario, etiquetas de riesgo y sello de decisión
+
+   Idea de color: la tinta y el papel son neutros. El color SOLO significa riesgo:
+   verde = bajo, ámbar = medio, rojo = alto. Así nunca compite con los datos.
+   Una sola familia tipográfica (Archivo, variable): ancha para titulares y cifras
+   grandes, normal para leer, estrecha para tablas.
+   ===================================================================================== */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("/fonts/archivo-latin-variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Tinta y papel */
+  --tinta: #14342d;            /* verde botella de tinta de grabado */
+  --tinta-2: #3f5d55;          /* texto secundario */
+  --tinta-3: #6b837c;          /* texto de apoyo */
+  --papel: #e7eeea;            /* fondo de página: papel de seguridad, frío */
+  --hoja: #f6f9f7;             /* superficies */
+  --blanco: #ffffff;
+  --linea: rgba(20, 52, 45, .13);
+  --linea-fuerte: rgba(20, 52, 45, .3);
+  --velo: rgba(20, 52, 45, .05);
+
+  /* Riesgo: único uso del color */
+  --bajo: #2a9960;   --bajo-fondo: #dbefe3;   --bajo-texto: #155c38;
+  --medio: #dc9c12;  --medio-fondo: #f8ebc9;  --medio-texto: #775000;
+  --alto: #cd432d;   --alto-fondo: #f8dcd6;   --alto-texto: #94271a;
+
+  /* Tipografía */
+  --fuente: "Archivo", "Segoe UI", system-ui, sans-serif;
+  --t-12: .75rem;  --t-13: .8125rem; --t-14: .875rem; --t-15: .9375rem; --t-16: 1rem;
+  --t-18: 1.125rem; --t-20: 1.25rem; --t-25: 1.5625rem; --t-31: 1.9375rem;
+  --t-39: 2.4375rem; --t-49: 3.0625rem; --t-61: 3.8125rem; --t-76: 4.75rem;
+
+  /* Espacios y formas */
+  --e-1: .25rem; --e-2: .5rem; --e-3: .75rem; --e-4: 1rem; --e-5: 1.5rem;
+  --e-6: 2rem;   --e-7: 3rem;  --e-8: 4rem;   --e-9: 6rem; --e-10: 8rem;
+  --radio-control: 8px;
+  --radio-hoja: 14px;
+
+  /* Movimiento */
+  --sale: cubic-bezier(.23, 1, .32, 1);          /* entradas y respuestas: arranca rápido */
+  --va-y-viene: cubic-bezier(.77, 0, .175, 1);   /* cosas que se desplazan en pantalla */
+  --cajon: cubic-bezier(.32, .72, 0, 1);         /* paneles laterales */
+  --d-1: 120ms; --d-2: 180ms; --d-3: 260ms; --d-4: 420ms;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }      /* «hidden» siempre gana, aunque el elemento tenga display propio */
+
+html {
+  font-family: var(--fuente);
+  font-size: 100%;
+  line-height: 1.5;
+  color: var(--tinta);
+  background: var(--papel);
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body { margin: 0; min-height: 100vh; }
+
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+img, svg, canvas { display: block; max-width: 100%; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+table { border-collapse: collapse; width: 100%; }
+
+/* Titulares: Archivo en su ancho máximo. La anchura es la voz de la marca. */
+.titular {
+  font-stretch: 125%;
+  font-weight: 640;
+  letter-spacing: -.022em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.cifra {                       /* números: ancho normal, cifras tabulares (no «bailan» al animarse) */
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+.estrecha { font-stretch: 84%; }
+.apoyo { color: var(--tinta-2); }
+.tenue { color: var(--tinta-3); }
+
+.solo-lectores {               /* visible solo para lectores de pantalla */
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+/* Foco visible para quien navega con teclado */
+:focus-visible {
+  outline: 2px solid var(--tinta);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+.sobre-tinta :focus-visible { outline-color: var(--hoja); }
+
+/* ---------------------------------------------------------------------------------
+   Botones
+   --------------------------------------------------------------------------------- */
+.boton {
+  --fondo: var(--tinta);
+  --texto: var(--hoja);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--e-2);
+  min-height: 2.6rem; padding: 0 var(--e-5);
+  border: 1px solid transparent; border-radius: var(--radio-control);
+  background: var(--fondo); color: var(--texto);
+  font-weight: 560; font-size: var(--t-15); line-height: 1; text-decoration: none;
+  cursor: pointer; user-select: none; white-space: nowrap;
+  transition: transform var(--d-1) var(--sale), background-color var(--d-2) ease, border-color var(--d-2) ease, opacity var(--d-2) ease;
+}
+.boton:active { transform: scale(.97); }
+.boton[disabled], .boton[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+.boton--linea { --fondo: transparent; --texto: var(--tinta); border-color: var(--linea-fuerte); }
+.boton--suave { --fondo: var(--velo); --texto: var(--tinta); }
+.boton--alto  { --fondo: var(--alto); --texto: #fff; }
+.boton--bajo  { --fondo: var(--bajo); --texto: #fff; }
+.boton--chico { min-height: 2.1rem; padding: 0 var(--e-3); font-size: var(--t-14); }
+.boton--ancho { width: 100%; }
+.sobre-tinta .boton { --fondo: var(--hoja); --texto: var(--tinta); }
+.sobre-tinta .boton--linea { --fondo: transparent; --texto: var(--hoja); border-color: rgba(246, 249, 247, .4); }
+
+@media (hover: hover) and (pointer: fine) {
+  .boton:hover:not([disabled]) { background: color-mix(in srgb, var(--fondo) 86%, #000); }
+  .boton--linea:hover:not([disabled]) { background: var(--velo); border-color: var(--tinta); }
+  .boton--suave:hover:not([disabled]) { background: rgba(20, 52, 45, .1); }
+  .sobre-tinta .boton--linea:hover:not([disabled]) { background: rgba(246, 249, 247, .1); border-color: var(--hoja); }
+}
+
+/* Botón mientras espera la respuesta de la API */
+.boton[data-cargando] { position: relative; color: transparent; pointer-events: none; }
+.boton[data-cargando]::after {
+  content: ""; position: absolute; width: 1.05rem; height: 1.05rem;
+  border: 2px solid var(--texto); border-right-color: transparent; border-radius: 50%;
+  animation: girar .55s linear infinite;
+}
+@keyframes girar { to { transform: rotate(360deg); } }
+
+/* ---------------------------------------------------------------------------------
+   Campos de formulario
+   --------------------------------------------------------------------------------- */
+.campo { display: grid; gap: var(--e-1); }
+.campo > label, .campo > .rotulo { font-size: var(--t-14); font-weight: 540; }
+.campo > small { font-size: var(--t-13); color: var(--tinta-3); }
+
+.entrada, .campo input, .campo select, .campo textarea {
+  width: 100%; min-height: 2.6rem; padding: .5rem .7rem;
+  border: 1px solid var(--linea-fuerte); border-radius: var(--radio-control);
+  background: var(--blanco); color: var(--tinta);
+  transition: border-color var(--d-2) ease, box-shadow var(--d-2) ease;
+}
+.campo textarea { min-height: 5rem; resize: vertical; }
+.campo input:focus, .campo select:focus, .campo textarea:focus, .entrada:focus {
+  outline: none; border-color: var(--tinta); box-shadow: 0 0 0 3px rgba(20, 52, 45, .16);
+}
+.campo input::placeholder, .campo textarea::placeholder { color: var(--tinta-3); }
+.campo[data-error] input, .campo[data-error] select, .campo[data-error] textarea { border-color: var(--alto); }
+.campo .error { font-size: var(--t-13); color: var(--alto-texto); }
+
+/* ---------------------------------------------------------------------------------
+   Etiqueta de riesgo y de estado (píldora con punto de color)
+   --------------------------------------------------------------------------------- */
+.etiqueta {
+  display: inline-flex; align-items: center; gap: .4em;
+  padding: .18em .62em; border-radius: 99px;
+  background: var(--velo); color: var(--tinta-2);
+  font-size: var(--t-13); font-weight: 580; line-height: 1.35; white-space: nowrap;
+}
+.etiqueta::before { content: ""; width: .5em; height: .5em; border-radius: 50%; background: currentColor; flex: none; }
+.etiqueta[data-tono="bajo"]  { background: var(--bajo-fondo);  color: var(--bajo-texto); }
+.etiqueta[data-tono="medio"] { background: var(--medio-fondo); color: var(--medio-texto); }
+.etiqueta[data-tono="alto"]  { background: var(--alto-fondo);  color: var(--alto-texto); }
+.etiqueta[data-tono="tinta"] { background: var(--tinta); color: var(--hoja); }
+
+/* ---------------------------------------------------------------------------------
+   Sello de decisión: como el sello de caucho sobre un expediente de crédito
+   --------------------------------------------------------------------------------- */
+.sello {
+  display: inline-block; padding: .34em .7em .3em;
+  border: 2px solid currentColor; border-radius: 6px;
+  outline: 1px solid currentColor; outline-offset: 2px;
+  font-stretch: 112%; font-weight: 740; font-size: var(--t-14); letter-spacing: .09em; text-transform: uppercase;
+  line-height: 1; white-space: nowrap;
+  transform: rotate(-4deg);
+  color: var(--tinta-2);
+}
+.sello[data-tono="bajo"]  { color: var(--bajo-texto); }
+.sello[data-tono="medio"] { color: var(--medio-texto); }
+.sello[data-tono="alto"]  { color: var(--alto-texto); }
+/* Golpe del sello: entra un poco más grande y asienta. */
+.sello[data-golpe] { animation: sellar var(--d-3) var(--sale); }
+@keyframes sellar {
+  from { opacity: 0; transform: rotate(-9deg) scale(1.35); }
+  to   { opacity: 1; transform: rotate(-4deg) scale(1); }
+}
+
+/* ---------------------------------------------------------------------------------
+   Regla de puntaje: la escala con los dos umbrales (se usa en la portada y en la plataforma)
+   --------------------------------------------------------------------------------- */
+.regla { --posicion: 0; position: relative; padding-top: 1.5rem; }
+.regla__pista {
+  position: relative; height: .7rem; border-radius: 99px; overflow: hidden;
+  display: grid; grid-template-columns: var(--col-bajo, 30fr) var(--col-medio, 30fr) var(--col-alto, 60fr);
+}
+.regla__pista > span:nth-child(1) { background: var(--bajo); }
+.regla__pista > span:nth-child(2) { background: var(--medio); }
+.regla__pista > span:nth-child(3) { background: var(--alto); }
+.regla__marca {             /* ancho cero: se mueve con «left» para no salirse nunca de la escala */
+  position: absolute; top: 0; left: calc(var(--posicion) * 1%); width: 0; height: 2.2rem; pointer-events: none;
+  transition: left var(--d-4) var(--sale);
+}
+.regla__marca::before {          /* la aguja */
+  content: ""; position: absolute; left: -1.5px; top: .45rem; width: 3px; height: 1.75rem;
+  background: var(--tinta); border-radius: 2px; box-shadow: 0 0 0 2px var(--hoja);
+}
+.regla__marca::after {           /* la cabeza de la aguja */
+  content: ""; position: absolute; left: -6px; top: 0; width: 12px; height: 12px;
+  background: var(--tinta); border-radius: 50%; box-shadow: 0 0 0 2px var(--hoja);
+}
+.regla__zonas {
+  display: grid; grid-template-columns: var(--col-bajo, 30fr) var(--col-medio, 30fr) var(--col-alto, 60fr);
+  margin-top: var(--e-2); font-size: var(--t-13); color: var(--tinta-2);
+}
+.regla__zonas b { display: block; font-weight: 620; color: var(--tinta); }
+.regla__zonas > div { padding-right: var(--e-2); }
+.regla__zonas > div + div { padding-left: var(--e-2); border-left: 1px dashed var(--linea-fuerte); }
+
+/* ---------------------------------------------------------------------------------
+   Quien pide menos movimiento recibe menos movimiento: sin desplazamientos, solo cambios suaves
+   --------------------------------------------------------------------------------- */
+/* En pantallas angostas las tres zonas se leen como lista, cada una con su punto de color. */
+@media (max-width: 560px) {
+  .regla__zonas { grid-template-columns: minmax(0, 1fr); gap: .3rem; }
+  .regla__zonas > div, .regla__zonas > div + div { padding: 0 0 0 1.1rem; border-left: 0; position: relative; }
+  .regla__zonas > div::before { content: ""; position: absolute; left: 0; top: .42em; width: .6rem; height: .6rem; border-radius: 50%; background: var(--bajo); }
+  .regla__zonas > div:nth-child(2)::before { background: var(--medio); }
+  .regla__zonas > div:nth-child(3)::before { background: var(--alto); }
+  .regla__zonas b { display: inline; margin-right: .3rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+  .boton:active { transform: none; }
+  .regla__marca { transition: none; }
+  .sello[data-golpe] { animation: none; }
+}

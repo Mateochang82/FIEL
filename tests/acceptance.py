@@ -196,7 +196,7 @@ def main():
     log("\n## 2. Esquema y conteo de objetos")
     conteo = dict(f.split("|") for f in psql(
         "SELECT tipo, count(*) FROM vw_objetos_esquema GROUP BY tipo").splitlines())
-    esperado = {"ESQUEMA": 3, "EXTENSION": 1, "TABLA": 17, "VISTA": 13, "FUNCION": 20, "PROCEDIMIENTO": 5,
+    esperado = {"ESQUEMA": 3, "EXTENSION": 1, "TABLA": 17, "VISTA": 13, "FUNCION": 21, "PROCEDIMIENTO": 5,
                 "FUNCION_TRIGGER": 8, "TRIGGER": 22}
     for tipo, n in esperado.items():
         ok(f"{tipo}: {n}", conteo.get(tipo) == str(n), conteo.get(tipo))
@@ -205,7 +205,7 @@ def main():
        and int(conteo["VISTA"]) >= 2 and int(conteo["TRIGGER"]) >= 2)
     negocio = psql("SELECT count(*) FROM pg_proc WHERE pronamespace = 'public'::regnamespace AND prokind = 'f' "
                    "AND prorettype <> 'trigger'::regtype")
-    ok("Funciones de negocio en public (sin contar las de trigger ni las de seguridad): 13", negocio == "13", negocio)
+    ok("Funciones de negocio en public (sin contar las de trigger ni las de seguridad): 14", negocio == "14", negocio)
     ok("pgcrypto está en su propio esquema «extensiones»",
        psql("SELECT n.nspname FROM pg_extension e JOIN pg_namespace n ON n.oid = e.extnamespace WHERE extname = 'pgcrypto'") == "extensiones")
     ok("22 claves foráneas, todas ON DELETE RESTRICT salvo la de sesion",

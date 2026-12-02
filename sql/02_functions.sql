@@ -1,8 +1,9 @@
 -- =====================================================================================
 -- 02_functions.sql · Funciones
 --
--- PARTE A · Funciones de NEGOCIO (esquema public): 13
+-- PARTE A · Funciones de NEGOCIO (esquema public): 14
 --   fn_parametro            valor de un parámetro general
+--   fn_pesos                escribe un valor como dinero legible ($ 1.234.567) para los mensajes
 --   fn_cuota_mensual        cuota fija de un crédito (sistema francés)
 --   fn_compromiso_mensual   cuánto paga al mes un cliente por sus créditos vigentes
 --   fn_capacidad_pago       ingresos − gastos − compromiso mensual
@@ -43,6 +44,13 @@ BEGIN
     RETURN v_valor;
 END $$;
 COMMENT ON FUNCTION fn_parametro(TEXT) IS 'Devuelve el valor de un parámetro de la tabla parametro. La usan fn_nivel_riesgo, los triggers de alertas y el inicio de sesión.';
+
+-- Dinero legible para los mensajes de error y de alerta: 1234567.8 → «$ 1.234.568».
+CREATE FUNCTION fn_pesos(p_valor NUMERIC) RETURNS TEXT
+LANGUAGE sql IMMUTABLE AS $$
+    SELECT '$ ' || replace(to_char(round(p_valor), 'FM999,999,999,999,990'), ',', '.');
+$$;
+COMMENT ON FUNCTION fn_pesos(NUMERIC) IS 'Devuelve un valor como texto de dinero legible ($ 1.234.567). La usan los mensajes de los procedimientos y de los triggers.';
 
 -- Cuota fija mensual (sistema francés): cuota = M·i / (1 − (1+i)^−n), con i = tasa/100.
 CREATE FUNCTION fn_cuota_mensual(p_monto NUMERIC, p_tasa_mensual NUMERIC, p_plazo_meses INTEGER) RETURNS NUMERIC

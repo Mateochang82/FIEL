@@ -1,5 +1,28 @@
 <!doctype html>
 <html lang="es">
-<head><meta charset="utf-8"><title>{{NOMBRE}}</title><link rel="icon" href="/img/favicon.svg"></head>
-<body><p>{{NOMBRE}} · página provisional (404). La web definitiva llega en el hito 4.</p></body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>No encontrado · {{NOMBRE}}</title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/ingresar.css">
+</head>
+<body class="pagina-ingreso">
+  <aside class="ingreso__lado sobre-tinta">
+    <a class="marca" href="/" aria-label="{{NOMBRE}}, volver a la portada">
+      <svg class="marca__signo" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21h26"/><path d="M8 21V12m8 9V7m8 14v-5"/></svg>
+      <span class="marca__nombre">{{NOMBRE}}</span>
+    </a>
+    <p class="ingreso__lema titular">Esta dirección no existe.</p>
+  </aside>
+  <main class="ingreso__panel">
+    <div class="ingreso__formulario">
+      <h1 class="titular">Página no encontrada</h1>
+      <p class="apoyo">La dirección que abriste no corresponde a ninguna página de {{NOMBRE}}.</p>
+      <a class="boton" href="/">Ir a la portada</a>
+      <a class="boton boton--linea" href="/plataforma">Ir a la plataforma</a>
+    </div>
+  </main>
+</body>
 </html>

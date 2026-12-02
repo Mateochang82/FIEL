@@ -1,0 +1,53 @@
+/* =====================================================================================
+   ingresar.css · Página de inicio de sesión (ingresar.html)
+   Dos mitades: a la izquierda la marca sobre tinta con el rosetón; a la derecha el formulario.
+   ===================================================================================== */
+
+.pagina-ingreso { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); min-height: 100vh; }
+
+.ingreso__lado {
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background: var(--tinta); color: var(--hoja);
+}
+.marca { display: inline-flex; align-items: center; gap: .55rem; text-decoration: none; position: relative; z-index: 1; align-self: flex-start; }
+.marca__signo { width: 1.7rem; height: 1.7rem; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+.marca__nombre { font-stretch: 125%; font-weight: 700; font-size: var(--t-20); letter-spacing: -.02em; }
+
+.ingreso__roseton {
+  position: absolute; left: 50%; top: 50%; width: min(120%, 46rem); aspect-ratio: 1;
+  transform: translate(-50%, -50%); opacity: .55; pointer-events: none;
+}
+.ingreso__lema { position: relative; z-index: 1; max-width: 22rem; font-size: clamp(1.5rem, 2.6vw, 2.3rem); }
+
+.ingreso__panel { display: grid; place-items: center; padding: clamp(1.5rem, 5vw, 4rem); }
+.ingreso__formulario { width: min(100%, 23rem); display: grid; gap: var(--e-4); animation: llegar 600ms var(--sale) both; }
+.ingreso__formulario h1 { font-size: clamp(2rem, 3.6vw, 2.9rem); }
+.ingreso__formulario > .apoyo { margin-top: calc(var(--e-2) * -1); margin-bottom: var(--e-2); }
+@keyframes llegar { from { opacity: 0; transform: translateY(14px); } }
+
+.ingreso__error {
+  padding: .6rem .8rem; border-radius: var(--radio-control);
+  background: var(--alto-fondo); color: var(--alto-texto); font-size: var(--t-14); font-weight: 540;
+}
+/* Clave incorrecta: el formulario niega con la cabeza. */
+.ingreso__formulario[data-negado] { animation: negar 320ms var(--va-y-viene); }
+@keyframes negar {
+  20% { transform: translateX(-7px); } 40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); } 80% { transform: translateX(2px); }
+}
+
+.ingreso__nota { margin-top: var(--e-2); padding-top: var(--e-4); border-top: 1px solid var(--linea); font-size: var(--t-13); color: var(--tinta-3); }
+.ingreso__nota code { font-family: inherit; font-stretch: 84%; font-weight: 560; padding: .08em .4em; border-radius: 5px; background: var(--velo); white-space: nowrap; }
+.ingreso__volver { font-size: var(--t-14); color: var(--tinta-2); justify-self: start; }
+
+@media (max-width: 820px) {
+  .pagina-ingreso { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .ingreso__lado { min-height: 11rem; gap: var(--e-5); }
+  .ingreso__roseton { width: 26rem; left: 78%; }
+  .ingreso__lema { font-size: var(--t-20); max-width: 16rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ingreso__formulario[data-negado] { animation: none; }
+}
