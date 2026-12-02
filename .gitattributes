@@ -17,6 +17,7 @@
 *.md   text eol=lf
 *.txt  text eol=lf
 Dockerfile text eol=lf
+*.Dockerfile  text eol=lf
 .env.example text eol=lf
 # Los scripts de PowerShell se quedan con el salto de línea de Windows.
 *.ps1  text eol=crlf
