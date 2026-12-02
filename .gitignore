@@ -12,3 +12,5 @@ Thumbs.db
 .DS_Store
 # Temporales de pruebas
 tests/resultados/tmp/
+# Archivos intermedios de los generadores de documentos
+docs/.cache/

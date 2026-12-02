@@ -73,7 +73,7 @@ Bitácora de trabajo por hitos. Cada hito anota **qué se ejecutó, qué resulta
 
 **Comando ejecutado.** `NODE_PATH="D:/Mateo/YOUR iDEa/node_modules" node tests/web/recorrido.cjs`
 
-**Resultado visto.** `Resumen: 57/57 comprobaciones correctas · 199 s`. Informe en `tests/resultados/web_20261202001458.md` (el nombre quedó con hora UTC; ya se corrigió para las siguientes ejecuciones). 77 capturas en `docs/capturas/`.
+**Resultado visto.** `Resumen: 57/57 comprobaciones correctas · 199 s`. Informe en `tests/resultados/web_20261201191458.md` (el archivo se había nombrado con hora UTC; se renombró a la hora local y el script ya usa hora local). 77 capturas en `docs/capturas/`.
 
 | Bloque | Qué comprueba | Resultado |
 |--------|---------------|-----------|

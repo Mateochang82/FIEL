@@ -22,7 +22,8 @@ SET client_min_messages = warning;
 SET search_path = public, seguridad;
 
 -- -------------------------------------------------------------------------------------
--- Créditos con todo lo necesario para verlos en pantalla. Une 5 tablas y usa 3 funciones.
+-- Créditos con todo lo necesario para verlos en pantalla. Une 6 tablas (credito, solicitud_credito,
+-- cliente, producto_credito, usuario y cuota) y usa 3 funciones.
 -- -------------------------------------------------------------------------------------
 CREATE VIEW vw_creditos AS
 SELECT cr.id_credito,
@@ -59,7 +60,7 @@ SELECT cr.id_credito,
                MIN(c.fecha_vencimiento) FILTER (WHERE c.estado <> 'PAGADA') AS proximo_vencimiento
           FROM cuota c
          WHERE c.id_credito = cr.id_credito) q;
-COMMENT ON VIEW vw_creditos IS 'Todos los créditos con cliente, producto, cuota mensual, avance de cuotas, saldo de capital, días de mora y situación (AL_DIA, EN_MORA o PAGADO). Une 5 tablas.';
+COMMENT ON VIEW vw_creditos IS 'Todos los créditos con cliente, producto, cuota mensual, avance de cuotas, saldo de capital, días de mora y situación (AL_DIA, EN_MORA o PAGADO). Une 6 tablas.';
 
 CREATE VIEW vw_cartera_vigente AS
 SELECT * FROM vw_creditos WHERE estado = 'VIGENTE';
@@ -122,7 +123,7 @@ SELECT s.id_solicitud,
   LEFT JOIN seguridad.usuario ue ON ue.id_usuario = e.id_usuario_evalua
   LEFT JOIN seguridad.usuario ud ON ud.id_usuario = e.id_usuario_decide
   LEFT JOIN credito cr          ON cr.id_solicitud = s.id_solicitud;
-COMMENT ON VIEW vw_solicitudes IS 'Todas las solicitudes con cliente, producto, cuota estimada, evaluación (puntaje, nivel, decisión) y crédito generado. Une 5 tablas.';
+COMMENT ON VIEW vw_solicitudes IS 'Todas las solicitudes con cliente, producto, cuota estimada, evaluación (puntaje, nivel, decisión) y crédito generado. Une 6 tablas.';
 
 CREATE VIEW vw_solicitudes_pendientes AS
 SELECT v.id_solicitud,
